@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" data-section="tools">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Glossaire du module Ingénierie BD : PL/SQL, objet-relationnel, Oracle multimédia (LOB, DBMS_LOB, DIRECTORY), rôles et erreurs ORA.">
+  <title>Glossaire | Ingénierie BD - Akari</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('akari-theme')==='dark'?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}</script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  <header class="topnav"><a class="topnav-brand" href="../index.html" aria-label="Accueil Akari"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg><span class="brand-name">Akari</span></a><nav class="topnav-links" aria-label="Sections du site"><a href="../chapitres/index.html" class="topnav-link active" aria-current="page">Chapitres</a><a href="../quizzes/index.html" class="topnav-link">Quizzes</a><a href="../Fiches_revision/index.html" class="topnav-link">Fiches</a><a href="../examens/index.html" class="topnav-link">Examens</a><a href="../qcm/index.html" class="topnav-link">QCM</a></nav><button type="button" class="topnav-search" data-open-search aria-label="Rechercher dans tout le cours (Ctrl+K)"><span aria-hidden="true">🔍</span> <span class="search-label">Rechercher</span></button></header>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale"><div class="sidebar-header"><a href="../index.html" class="site-title" aria-label="Accueil du site"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg>Akari</a><p class="site-subtitle">Ingénierie BD — PL/SQL &amp; Oracle — ENSA Kénitra</p><button id="sidebar-close" class="sidebar-close" type="button" aria-label="Fermer le menu">Fermer</button></div><div class="nav-search"><label class="visually-hidden" for="chapter-search">Rechercher un chapitre</label><input id="chapter-search" type="search" placeholder="Rechercher un chapitre…" aria-describedby="search-status" autocomplete="off"><p id="search-status" class="visually-hidden" role="status"></p></div><nav class="nav-section" data-accent="plsql" aria-labelledby="nav-plsql"><h2 id="nav-plsql" class="nav-section-title">PL/SQL (Oracle)</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/cours-plsql-1-bases.html" class="nav-link">Bases : blocs, variables et requêtes</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-2-structures.html" class="nav-link">Structures de contrôle</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-3-curseurs.html" class="nav-link">Curseurs explicites</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-4-declencheurs.html" class="nav-link">Déclencheurs (triggers)</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-5-procedures-fonctions.html" class="nav-link">Procédures et fonctions</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-6-packages.html" class="nav-link">Packages + DBA &amp; sauvegarde</a></li></ul></nav><nav class="nav-section" data-accent="objet" aria-labelledby="nav-objet"><h2 id="nav-objet" class="nav-section-title">Objet-relationnel</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/cours-oracle-objet-relationnel.html" class="nav-link">Objet-relationnel : VARRAY et tables imbriquées</a></li></ul></nav><nav class="nav-section" data-accent="tp" aria-labelledby="nav-tp"><h2 id="nav-tp" class="nav-section-title">Travaux pratiques</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/tp-plsql.html" class="nav-link">TP PL/SQL — collections</a></li><li class="nav-item"><a href="../chapitres/tp-bdro.html" class="nav-link">TP BDRO — objet-relationnel</a></li></ul></nav><nav class="nav-section" data-accent="multimedia" aria-labelledby="nav-multimedia"><h2 id="nav-multimedia" class="nav-section-title">Multimédia (Oracle 21c XE)</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/cours-multimedia-1-lobs.html" class="nav-link">Types de données et stockage (LOB)</a></li><li class="nav-item"><a href="../chapitres/cours-multimedia-2-stocker-blobs.html" class="nav-link">Stocker et manipuler les BLOB</a></li><li class="nav-item"><a href="../chapitres/cours-multimedia-3-modelisation.html" class="nav-link">Modélisation et contraintes</a></li><li class="nav-item"><a href="../chapitres/cours-multimedia-4-exploiter-securiser.html" class="nav-link">Exploiter et sécuriser</a></li></ul></nav><nav class="nav-section" data-accent="tools" aria-labelledby="nav-res"><h2 id="nav-res" class="nav-section-title">Ressources</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/glossaire.html" class="nav-sublink">Glossaire</a></li><li class="nav-item"><a href="../chapitres/bilan.html" class="nav-sublink">Bilan &amp; Limites</a></li></ul></nav><div class="theme-toggle"><button id="theme-toggle" class="btn-theme" type="button" aria-label="Thème : Clair — cliquer pour changer de thème (Alt+T)">Thème : Clair</button></div></aside>
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+      <header class="page-header" id="top">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="../chapitres/index.html">Chapitres</a></li><li aria-current="page">Glossaire</li></ol></nav>
+        <h1 class="page-title">Glossaire — PL/SQL, objet-relationnel et Oracle multimédia</h1>
+        <div class="page-meta">
+          <span>📄 <strong>Sources :</strong> cours PL/SQL, TP BDRO / TP PL/SQL et cours Oracle Multimédia du module</span>
+        </div>
+      </header>
+
+      <section class="content-section" id="filtre">
+        <h2 class="section-title">Rechercher un terme</h2>
+        <label class="visually-hidden" for="glossary-filter">Filtrer le glossaire</label>
+        <input id="glossary-filter" class="glossary-filter" type="search" placeholder="Ex. : curseur, BLOB, VARRAY, ORA-02291…" autocomplete="off">
+        <p>Chaque définition est volontairement courte : le chapitre lié donne le détail et les exemples.</p>
+      </section>
+
+      <section class="content-section glossary-group" id="g-plsql">
+        <h2 class="section-title">PL/SQL</h2>
+        <div class="table-wrapper"><table class="data-table glossary-table">
+          <thead><tr><th>Terme</th><th>Définition</th><th>Chapitre</th></tr></thead>
+          <tbody>
+            <tr><td>Bloc PL/SQL</td><td>Unité de programme en 3 parties : <code>DECLARE</code> (déclarations), <code>BEGIN</code> (traitement), <code>[EXCEPTION]</code> (erreurs), terminée par <code>END;</code></td><td><a href="cours-plsql-1-bases.html">1</a></td></tr>
+            <tr><td>%TYPE</td><td>Attribut qui donne à une variable le type d'une colonne ou d'une variable déjà déclarée : <code>v_balance%TYPE</code></td><td><a href="cours-plsql-1-bases.html">1</a></td></tr>
+            <tr><td>%ROWTYPE</td><td>Déclare un enregistrement dont chaque champ correspond à une colonne : <code>v_emp emp%ROWTYPE</code></td><td><a href="cours-plsql-1-bases.html">1</a></td></tr>
+            <tr><td>SELECT … INTO</td><td>Requête SQL du PL/SQL avec <code>INTO</code> obligatoire : elle doit ramener exactement une ligne</td><td><a href="cours-plsql-1-bases.html">1</a></td></tr>
+            <tr><td>NO_DATA_FOUND / TOO_MANY_ROWS</td><td>Exceptions d'un <code>SELECT … INTO</code> : 0 ligne ramenée, ou plusieurs lignes</td><td><a href="cours-plsql-1-bases.html">1</a></td></tr>
+            <tr><td>Curseur explicite</td><td>Curseur nommé déclaré par le programmeur, piloté en <code>OPEN</code> → <code>FETCH</code> → <code>CLOSE</code></td><td><a href="cours-plsql-3-curseurs.html">3</a></td></tr>
+            <tr><td>%NOTFOUND</td><td>Attribut de curseur vrai quand le dernier <code>FETCH</code> n'a plus trouvé de ligne : <code>EXIT WHEN c%NOTFOUND</code></td><td><a href="cours-plsql-3-curseurs.html">3</a></td></tr>
+            <tr><td>Déclencheur (trigger)</td><td>Bloc PL/SQL exécuté automatiquement sur événement <code>INSERT/UPDATE/DELETE</code>, avant (<code>BEFORE</code>) ou après (<code>AFTER</code>), par ordre ou par ligne (<code>FOR EACH ROW</code>)</td><td><a href="cours-plsql-4-declencheurs.html">4</a></td></tr>
+            <tr><td>RAISE_APPLICATION_ERROR</td><td>Interrompt le traitement avec un message applicatif, ex. <code>RAISE_APPLICATION_ERROR(-3000, 'message erreur')</code></td><td><a href="cours-plsql-4-declencheurs.html">4</a></td></tr>
+            <tr><td>Procédure / fonction</td><td>Sous-programme stocké : la fonction renvoie une valeur (<code>RETURN</code>), la procédure effectue une action ; paramètres <code>IN</code>, <code>OUT</code>, <code>IN OUT</code></td><td><a href="cours-plsql-5-procedures-fonctions.html">5</a></td></tr>
+            <tr><td>Package</td><td>Regroupe sous-programmes et variables : <em>spécification</em> (interface publique) puis <em>corps</em> (implémentation)</td><td><a href="cours-plsql-6-packages.html">6</a></td></tr>
+            <tr><td>DBA</td><td>Administrateur de la base de données : administration, sécurité et politique de sauvegarde</td><td><a href="cours-plsql-6-packages.html">6</a></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="content-section glossary-group" id="g-objet">
+        <h2 class="section-title">Objet-relationnel &amp; collections</h2>
+        <div class="table-wrapper"><table class="data-table glossary-table">
+          <thead><tr><th>Terme</th><th>Définition</th><th>Chapitre</th></tr></thead>
+          <tbody>
+            <tr><td>VARRAY</td><td>Collection ordonnée de taille maximale fixe déclarée à la création du type (ex. 25 élèves) ; modèle SQL3</td><td><a href="cours-oracle-objet-relationnel.html">7</a></td></tr>
+            <tr><td>Table imbriquée (NESTED TABLE)</td><td>Collection de lignes stockée comme une table enfant d'une table parente, manipulée avec <code>TABLE()</code></td><td><a href="cours-oracle-objet-relationnel.html">7</a></td></tr>
+            <tr><td>TABLE(collection)</td><td>Opérateur SQL3 qui traite une collection comme une table, pour jointures et requêtes (magasin M1, stock du livre 2)</td><td><a href="tp-bdro.html">TP BDRO</a></td></tr>
+            <tr><td>telephone_type</td><td>VARRAY de numéros de téléphone du TP PL/SQL : <code>telephone_type('0677777792','14558688',NULL)</code>, élément modifiable par <code>v(1) := …</code></td><td><a href="tp-plsql.html">TP PL/SQL</a></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="content-section glossary-group" id="g-multi">
+        <h2 class="section-title">Oracle multimédia (21c XE)</h2>
+        <div class="table-wrapper"><table class="data-table glossary-table">
+          <thead><tr><th>Terme</th><th>Définition</th><th>Chapitre</th></tr></thead>
+          <tbody>
+            <tr><td>LOB (CLOB / BLOB / BFILE)</td><td>Grands objets : <code>CLOB</code> texte, <code>BLOB</code> binaire stocké en base, <code>BFILE</code> pointeur vers un fichier externe (avec <code>VARCHAR2</code> pour les références)</td><td><a href="cours-multimedia-1-lobs.html">8</a></td></tr>
+            <tr><td>DIRECTORY</td><td>Objet Oracle associant un nom logique au dossier du système (ex. <code>MEDIA_DIR</code> → <code>/opt/oracle/tp_media</code> sous Docker)</td><td><a href="cours-multimedia-1-lobs.html">8</a></td></tr>
+            <tr><td>Localisateur LOB</td><td>Pointeur conservé dans la ligne : les octets vivent dans un segment LOB du tablespace, on y accède via <code>DBMS_LOB</code></td><td><a href="cours-multimedia-2-stocker-blobs.html">9</a></td></tr>
+            <tr><td>EMPTY_BLOB()</td><td>LOB initialisé mais vide (GETLENGTH = 0, écriture possible), à distinguer de <code>NULL</code> (aucun LOB, écriture impossible)</td><td><a href="cours-multimedia-2-stocker-blobs.html">9</a></td></tr>
+            <tr><td>DBMS_LOB</td><td>Paquetage de manipulation des LOB : <code>LOADBLOBFROMFILE</code>, <code>GETLENGTH</code>, <code>SUBSTR</code>, <code>READ</code>, <code>FILEEXISTS/FILEOPEN/FILECLOSE</code></td><td><a href="cours-multimedia-2-stocker-blobs.html">9</a></td></tr>
+            <tr><td>SecureFiles</td><td>Mode de stockage LOB d'Oracle 21c XE (visible par <code>user_lobs.securefile = YES</code>, segment <code>SYS_LOB…</code>)</td><td><a href="cours-multimedia-2-stocker-blobs.html">9</a></td></tr>
+            <tr><td>CHARGER_MEDIA / EXTRAIRE_MEDIA</td><td>Procédures du cours : charger un fichier du DIRECTORY dans un BLOB, et extraire un BLOB morceau par morceau vers un fichier</td><td><a href="cours-multimedia-2-stocker-blobs.html">9</a> · <a href="cours-multimedia-4-exploiter-securiser.html">11</a></td></tr>
+            <tr><td>V_CATALOGUE</td><td>Vue des métadonnées des médias (cours, fichier, type, catégorie, taille en Ko, date) sans le contenu BLOB</td><td><a href="cours-multimedia-3-modelisation.html">10</a></td></tr>
+            <tr><td>python-oracledb</td><td>Pilote Python du cours (mode <em>thin</em>) pour lire/écrire les BLOB dans Oracle sans client Oracle installé</td><td><a href="cours-multimedia-4-exploiter-securiser.html">11</a></td></tr>
+            <tr><td>Rôles / privilèges</td><td><code>ROLE_LECTEUR_MEDIA</code> (SELECT sur le catalogue) et <code>ROLE_GESTION_MEDIA</code> (SELECT + EXECUTE CHARGER_MEDIA) ; moindre privilège</td><td><a href="cours-multimedia-4-exploiter-securiser.html">11</a></td></tr>
+            <tr><td>XEPDB1 / CDB$ROOT</td><td>Conteneur pluggable (<code>XEPDB1</code>) où travaille l'utilisateur <code>MEDIATHEQUE</code>, sous le conteneur racine <code>CDB$ROOT</code> (Docker 21c XE)</td><td><a href="cours-multimedia-1-lobs.html">8</a></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="content-section glossary-group" id="g-erreurs">
+        <h2 class="section-title">Contraintes et erreurs ORA fréquentes</h2>
+        <div class="table-wrapper"><table class="data-table glossary-table">
+          <thead><tr><th>Code</th><th>Signification dans le cours</th><th>Chapitre</th></tr></thead>
+          <tbody>
+            <tr><td>ORA-00001</td><td>Violation de contrainte UNIQUE / clé primaire (doublon)</td><td><a href="cours-multimedia-3-modelisation.html">10</a></td></tr>
+            <tr><td>ORA-01400</td><td>Colonne NOT NULL laissée vide (ex. <code>COURS_ID</code> non renseigné)</td><td><a href="cours-multimedia-3-modelisation.html">10</a></td></tr>
+            <tr><td>ORA-02290</td><td>Violation de contrainte CHECK (ex. catégorie 'PHOTO' hors liste IMAGE/DOCUMENT/AUDIO/JAVA)</td><td><a href="cours-multimedia-3-modelisation.html">10</a></td></tr>
+            <tr><td>ORA-02291</td><td>Intégrité référentielle violée : clé parente introuvable (ex. cours 999999)</td><td><a href="cours-multimedia-3-modelisation.html">10</a></td></tr>
+            <tr><td>ORA-02292</td><td>Suppression d'un enregistrement parent encore référencé (ex. supprimer le cours ABD)</td><td><a href="cours-multimedia-3-modelisation.html">10</a></td></tr>
+            <tr><td>ORA-00942</td><td>Table ou vue inexistante (ex. accès sans privilège à MEDIAS)</td><td><a href="cours-multimedia-4-exploiter-securiser.html">11</a></td></tr>
+            <tr><td>COMMIT / ROLLBACK</td><td>Valider définitivement ou annuler la transaction : le contenu d'un BLOB n'est persistant qu'après COMMIT</td><td><a href="cours-multimedia-2-stocker-blobs.html">9</a></td></tr>
+          </tbody>
+        </table></div>
+      </section><section class="chapter-end-quiz"><div><h3>Entraînez-vous</h3><p>Questions de concepts générées depuis ce glossaire, dans la section QCM.</p></div><a class="btn-platform" href="../qcm/qcm.html?set=concepts">QCM Concepts →</a></section><footer class="page-footer">
+        <nav class="footer-links" aria-label="Liens utiles">
+          <a href="../index.html">Accueil</a>
+          <a href="bilan.html">Bilan &amp; Limites</a>
+          <a href="#top">Haut de page</a>
+        </nav>
+        <p>Site généré localement — <strong>Akari</strong> — Glossaire, ENSA Kénitra</p>
+        <p>Dernière mise à jour : <span id="current-date"></span></p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/transitions.js" defer></script>
+  <script src="../js/enhancements.js" defer></script>
+  <script src="../js/playground.js" defer></script>
+  <script src="../js/search-index.js" defer></script>
+  <script src="../js/course-extra.js" defer></script>
+</body>
+</html>

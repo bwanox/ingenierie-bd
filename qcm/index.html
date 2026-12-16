@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr" data-section="tools">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Séries thématiques avec retour immédiat et répétition espacée">
+  <title>QCM — entraînement rapide | Akari — Ingénierie BD</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('akari-theme')==='dark'?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}</script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  <header class="topnav"><a class="topnav-brand" href="../index.html" aria-label="Accueil Akari"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg><span class="brand-name">Akari</span></a><nav class="topnav-links" aria-label="Sections du site"><a href="../chapitres/index.html" class="topnav-link">Chapitres</a><a href="../quizzes/index.html" class="topnav-link">Quizzes</a><a href="../Fiches_revision/index.html" class="topnav-link">Fiches</a><a href="../examens/index.html" class="topnav-link">Examens</a><a href="../qcm/index.html" class="topnav-link active" aria-current="page">QCM</a></nav><button type="button" class="topnav-search" data-open-search aria-label="Rechercher dans tout le cours (Ctrl+K)"><span aria-hidden="true">🔍</span> <span class="search-label">Rechercher</span></button></header>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale"><div class="sidebar-header"><a href="../index.html" class="site-title" aria-label="Accueil du site"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg>Akari</a><p class="site-subtitle">Ingénierie BD — PL/SQL &amp; Oracle — ENSA Kénitra</p><button id="sidebar-close" class="sidebar-close" type="button" aria-label="Fermer le menu">Fermer</button></div><div class="nav-search"><label class="visually-hidden" for="chapter-search">Rechercher un chapitre</label><input id="chapter-search" type="search" placeholder="Rechercher un chapitre…" aria-describedby="search-status" autocomplete="off"><p id="search-status" class="visually-hidden" role="status"></p></div><nav class="nav-section" data-accent="tools" aria-labelledby="nav-qcm"><h2 id="nav-qcm" class="nav-section-title">Séries QCM</h2><ul class="nav-list"><li class="nav-item"><a href="../qcm/qcm.html?set=syntaxe" class="nav-sublink">Syntaxe</a></li><li class="nav-item"><a href="../qcm/qcm.html?set=concepts" class="nav-sublink">Concepts</a></li><li class="nav-item"><a href="../qcm/qcm.html?set=trouble" class="nav-sublink">Dépannage (troubleshooting)</a></li><li class="nav-item"><a href="../qcm/qcm.html?set=srs" class="nav-sublink">Répétition espacée</a></li><li class="nav-item"><a href="../qcm/index.html" class="nav-sublink">Hub QCM</a></li></ul></nav><div class="theme-toggle"><button id="theme-toggle" class="btn-theme" type="button" aria-label="Thème : Clair — cliquer pour changer de thème (Alt+T)">Thème : Clair</button></div></aside>
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+    <main class="main-content" id="main-content" role="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../index.html">Accueil</a></li><li aria-current="page">QCM</li></ol></nav>
+      <header class="page-header" id="top">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <h1 class="page-title">QCM — entraînement rapide</h1>
+        <div class="page-meta"><span>Séries thématiques avec retour immédiat et répétition espacée</span></div>
+      </header>
+      
+      <section class="content-section">
+        <p>Entraînement rapide, une question à la fois, avec <strong>retour immédiat</strong> et explication après chaque réponse. En mode <strong>répétition espacée</strong>, les questions ratées reviennent en fin de série et vos points faibles sont priorisés aux sessions suivantes.</p>
+        <div class="section-cards"><a class="section-card" data-sec="qcm" href="qcm.html?set=syntaxe"><span class="section-card-icon" aria-hidden="true">⚡</span><h3>Syntaxe</h3><p>Mots-clés, attributs (%TYPE, %NOTFOUND…) et fonctions DBMS_LOB : la forme exacte du code.</p><p><strong>57 questions</strong></p><span class="card-cta">S’entraîner →</span></a><a class="section-card" data-sec="qcm" href="qcm.html?set=concepts"><span class="section-card-icon" aria-hidden="true">🧠</span><h3>Concepts</h3><p>Définitions du glossaire dans les deux sens : terme → définition et définition → terme.</p><p><strong>68 questions</strong></p><span class="card-cta">S’entraîner →</span></a><a class="section-card" data-sec="qcm" href="qcm.html?set=trouble"><span class="section-card-icon" aria-hidden="true">🛠️</span><h3>Dépannage (troubleshooting)</h3><p>Exceptions PL/SQL et erreurs ORA- : diagnostiquer ce qui a échoué et pourquoi.</p><p><strong>28 questions</strong></p><span class="card-cta">S’entraîner →</span></a>
+          <a class="section-card" data-sec="qcm" href="qcm.html?set=srs">
+            <span class="section-card-icon" aria-hidden="true">↺</span><h3>Répétition espacée</h3>
+            <p>15 questions choisies parmi vos plus faibles (d'après vos réponses précédentes), + les erreurs reviennent dans la session.</p>
+            <p><strong data-srs-mastery>Aucune série travaillée pour l’instant</strong></p>
+            <span class="card-cta">Réviser mes points faibles →</span></a>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <nav class="footer-links" aria-label="Liens utiles">
+          <a href="../index.html">Accueil</a>
+          <a href="../chapitres/index.html">Chapitres</a>
+          <a href="../quizzes/index.html">Quizzes</a>
+          <a href="../Fiches_revision/index.html">Fiches</a>
+          <a href="../examens/index.html">Examens</a>
+          <a href="../qcm/index.html">QCM</a>
+        </nav>
+        <p>Site généré localement — <strong>Akari</strong> — Ingénierie BD / PLSQL / Oracle, ENSA Kénitra</p>
+        <p>Dernière mise à jour : <span id="current-date"></span></p>
+      </footer>
+    </main>
+  </div>
+  <script src="../js/quiz-data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/transitions.js" defer></script>
+<script src="../js/enhancements.js" defer></script>
+<script src="../js/search-index.js" defer></script>
+<script src="../js/course-extra.js" defer></script>
+<script src="../js/platform.js" defer></script>
+</body>
+</html>

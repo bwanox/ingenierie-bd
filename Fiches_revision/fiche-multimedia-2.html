@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr" data-section="multimedia">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description"content="Fiche de révision n°9 — BLOB et DBMS_LOB : localisateur, cycle de vie, états NULL/VIDE/CHARGÉ, EMPTY_BLOB, READ/WRITE/LOADFROMFILE. Source : Cours_Oracle_Multimedia.pdf (ENSA Kénitra).">
+  <title>Fiche 9 — BLOB &amp; DBMS_LOB | Akari — Ingénierie BD</title>
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('akari-theme')==='dark'?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}</script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  <header class="topnav"><a class="topnav-brand" href="../index.html" aria-label="Accueil Akari"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg><span class="brand-name">Akari</span></a><nav class="topnav-links" aria-label="Sections du site"><a href="../chapitres/index.html" class="topnav-link">Chapitres</a><a href="../quizzes/index.html" class="topnav-link">Quizzes</a><a href="../Fiches_revision/index.html" class="topnav-link active" aria-current="page">Fiches</a><a href="../examens/index.html" class="topnav-link">Examens</a><a href="../qcm/index.html" class="topnav-link">QCM</a></nav><button type="button" class="topnav-search" data-open-search aria-label="Rechercher dans tout le cours (Ctrl+K)"><span aria-hidden="true">🔍</span> <span class="search-label">Rechercher</span></button></header>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale"><div class="sidebar-header"><a href="../index.html" class="site-title" aria-label="Accueil du site"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg>Akari</a><p class="site-subtitle">Ingénierie BD — PL/SQL &amp; Oracle — ENSA Kénitra</p><button id="sidebar-close" class="sidebar-close" type="button" aria-label="Fermer le menu">Fermer</button></div><div class="nav-search"><label class="visually-hidden" for="chapter-search">Rechercher un chapitre</label><input id="chapter-search" type="search" placeholder="Rechercher un chapitre…" aria-describedby="search-status" autocomplete="off"><p id="search-status" class="visually-hidden" role="status"></p></div><nav class="nav-section" data-accent="tools" aria-labelledby="nav-fi"><h2 id="nav-fi" class="nav-section-title">Les 13 fiches</h2><ul class="nav-list"><li class="nav-item"><a href="fiche-plsql-1.html" class="nav-sublink">Bases : blocs, variables et requêtes</a></li><li class="nav-item"><a href="fiche-plsql-2.html" class="nav-sublink">Structures de contrôle</a></li><li class="nav-item"><a href="fiche-plsql-3.html" class="nav-sublink">Curseurs explicites</a></li><li class="nav-item"><a href="fiche-plsql-4.html" class="nav-sublink">Déclencheurs (triggers)</a></li><li class="nav-item"><a href="fiche-plsql-5.html" class="nav-sublink">Procédures et fonctions</a></li><li class="nav-item"><a href="fiche-plsql-6.html" class="nav-sublink">Packages + DBA &amp; sauvegarde</a></li><li class="nav-item"><a href="fiche-objet-relationnel.html" class="nav-sublink">Objet-relationnel : VARRAY et tables imbriquées</a></li><li class="nav-item"><a href="fiche-multimedia-1.html" class="nav-sublink">Types de données et stockage (LOB)</a></li><li class="nav-item"><a href="fiche-multimedia-2.html" class="nav-sublink">Stocker et manipuler les BLOB</a></li><li class="nav-item"><a href="fiche-multimedia-3.html" class="nav-sublink">Modélisation et contraintes</a></li><li class="nav-item"><a href="fiche-multimedia-4.html" class="nav-sublink">Exploiter et sécuriser</a></li><li class="nav-item"><a href="fiche-tp-plsql.html" class="nav-sublink">TP PL/SQL — collections</a></li><li class="nav-item"><a href="fiche-tp-bdro.html" class="nav-sublink">TP BDRO — objet-relationnel</a></li></ul></nav><div class="theme-toggle"><button id="theme-toggle" class="btn-theme" type="button" aria-label="Thème : Clair — cliquer pour changer de thème (Alt+T)">Thème : Clair</button></div></aside>
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+    <main class="main-content" id="main-content" role="main" tabindex="-1">
+      <header class="page-header" id="top">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="../Fiches_revision/index.html">Fiches</a></li><li aria-current="page">Stocker et manipuler les BLOB</li></ol></nav>
+        <h1 class="page-title">Fiche 9 — Stocker et manipuler les BLOB</h1>
+        <div class="page-meta">
+          <span>📖 Chapitre 9</span>
+          <span>🗄️ Oracle 21c XE + SQL Developer</span>
+          <span>📄 Source : Cours_Oracle_Multimedia.pdf</span>
+        </div>
+      </header>
+      <div class="fiche-actions"><a class="pdf" href="fiche-multimedia-2-stocker-blobs.pdf" download>⬇ PDF</a><a href="../chapitres/cours-multimedia-2-stocker-blobs.html">📖 Chapitre lié</a><button type="button" class="btn-print-page">🖨 Imprimer</button></div>
+      <section class="content-section" id="locator">
+        <h2 class="section-title">Localisateur (LOB locator)</h2>
+        <p>Une colonne BLOB stocke un <strong>localisateur</strong> (pointeur) vers le segment LOB. Les données ne sont pas en ligne dans la table.</p>
+      </section>
+      <section class="content-section" id="etats">
+        <h2 class="section-title">États d'un BLOB</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>État</th><th>Signification</th></tr></thead>
+            <tbody>
+              <tr><td><strong>NULL</strong></td><td>Aucun localisateur</td></tr>
+              <tr><td><strong>VIDE</strong></td><td>Localisateur initialisé (EMPTY_BLOB), 0 octet</td></tr>
+              <tr><td><strong>CHARGÉ</strong></td><td>Données présentes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert alert-warning">
+          <div class="alert-content">
+            <p class="alert-title">EMPTY_BLOB() vs NULL</p>
+            <p class="alert-text">EMPTY_BLOB() crée un localisateur valide. Un BLOB NULL n'en a pas — toute opération DBMS_LOB dessus lève une erreur.</p>
+          </div>
+        </div>
+      </section>
+      <section class="content-section" id="dbms_lob">
+        <h2 class="section-title">Subprogrammes DBMS_LOB principaux</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>Subprogramme</th><th>Rôle</th></tr></thead>
+            <tbody>
+              <tr><td>WRITE</td><td>Écrit à une position donnée</td></tr>
+              <tr><td>WRITEAPPEND</td><td>Ajoute à la fin</td></tr>
+              <tr><td>READ</td><td>Lit une portion dans un buffer</td></tr>
+              <tr><td>GETLENGTH</td><td>Taille en octets</td></tr>
+              <tr><td>LOADFROMFILE</td><td>Charge un BFILE dans un BLOB</td></tr>
+              <tr><td>OPEN / CLOSE</td><td>Ouvre/ferme le LOB (optimisation I/O)</td></tr>
+              <tr><td>TRIM / ERASE</td><td>Réduit ou efface une portion</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="content-section" id="verrouillage">
+        <h2 class="section-title">Verrouillage et transaction</h2>
+        <p>Pour modifier un LOB : verrouiller la ligne (<code>FOR UPDATE</code> ou RETURNING d'un INSERT), puis <code>COMMIT</code>. Limite RAW : 32767 octets par lecture/écriture en PL/SQL.</p>
+      </section>
+      <section class="content-section" id="checklist">
+        <h2 class="section-title">Checklist révision</h2>
+        <ul>
+          <li>□ Je connais les 3 états : NULL, VIDE, CHARGÉ</li>
+          <li>□ Je sais utiliser EMPTY_BLOB() pour initialiser</li>
+          <li>□ Je connais les subprogrammes DBMS_LOB principaux</li>
+          <li>□ Je sais verrouiller une ligne avant de modifier un LOB</li>
+          <li>□ Je connais la limite RAW (32767 octets) et la lecture par morceaux</li>
+        </ul>
+        <p class="page-footer">Source : Cours_Oracle_Multimedia.pdf — Site généré par Akari, ENSA Kénitra</p>
+      </section>
+      <footer class="page-footer">
+        <nav class="footer-links" aria-label="Navigation">
+          <a href="fiche-multimedia-1.html">← Fiche précédente</a>
+          <a href="fiche-multimedia-3.html">Fiche suivante →</a>
+        </nav>
+        <p>Dernière mise à jour : <span id="current-date"></span></p>
+      </footer>
+    </main>
+  </div>
+  <script src="../js/main.js"></script>
+  <script src="../js/transitions.js" defer></script>
+  <script src="../js/enhancements.js" defer></script>
+  <script src="../js/playground.js" defer></script>
+  <script src="../js/search-index.js" defer></script>
+<script src="../js/course-extra.js" defer></script>
+<script src="../js/quiz-data.js"></script>
+</body>
+</html>
