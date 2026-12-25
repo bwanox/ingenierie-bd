@@ -2,7 +2,7 @@
 """
 Build the Akari learning platform from the legacy pages/ sources.
 
-- Moves the 13 chapters (+ glossaire/bilan) to chapitres/, stripping the inline
+- Moves the 14 chapters (+ glossaire/bilan) to chapitres/, stripping the inline
   checkpoint quizzes (they become the /quizzes/ bank) and adding topnav,
   breadcrumbs, end-of-chapter quiz CTA and prev/next pager.
 - Generates js/quiz-data.js: checkpoint questions extracted verbatim +
@@ -55,9 +55,12 @@ CHAPTERS = [
     ("plsql-6", "cours-plsql-6-packages.html", "plsql", "Packages + DBA & sauvegarde",
      "fiche-plsql-6.html", "fiche-plsql-6-packages.pdf",
      "Spécification et corps de package ; rôle du DBA et politique de sauvegarde."),
-    ("objet", "cours-oracle-objet-relationnel.html", "objet", "Objet-relationnel : VARRAY et tables imbriquées",
+    ("bdro", "cours-bdro-concepts-types-tables.html", "objet", "BDRO : concepts, types et tables objets",
+     "fiche-bdro-concepts.html", "fiche-bdro-concepts.pdf",
+     "Évolution vers l'objet-relationnel, types structurés, tables objet, REF et exercices (p.1-28)."),
+    ("objet", "cours-oracle-objet-relationnel.html", "objet", "Collections : VARRAY et tables imbriquées",
      "fiche-objet-relationnel.html", "fiche-objet-relationnel.pdf",
-     "Table LIVRE en VARRAY puis en NESTED TABLE, requêtes SQL3 avec TABLE()."),
+     "VARRAY, tables imbriquées, méthodes de collection et pièges Oracle (p.29-41)."),
     ("multimedia-1", "cours-multimedia-1-lobs.html", "multimedia", "Types de données et stockage (LOB)",
      "fiche-multimedia-1.html", "fiche-multimedia-1-lobs.pdf",
      "VARCHAR2 / CLOB / BLOB / BFILE, DIRECTORY, signatures de fichiers, Docker 21c XE."),
@@ -297,7 +300,7 @@ def sidebar(prefix, section, current="", current_query=""):
             for chap, fname, m2, title, *_ in CHAPTERS:
                 if m2 != mod:
                     continue
-                act = ' active" aria-current="page' if (linkcls == "nav-link" and fname == current) else '"'
+                act = ' active" aria-current="page"' if (linkcls == "nav-link" and fname == current) else '"'
                 items += (f'<li class="nav-item"><a href="{prefix}chapitres/{esc(fname)}" class="{linkcls}{act}>{esc(title)}</a></li>')
             groups += (f'<nav class="nav-section" data-accent="{mm["sec"]}" aria-labelledby="nav-{mod}">'
                        f'<h2 id="nav-{mod}" class="nav-section-title">{esc(mm["label"])}</h2>'
@@ -340,7 +343,7 @@ def sidebar(prefix, section, current="", current_query=""):
         items = "".join(
             f'<li class="nav-item"><a href="{esc(c[4])}" class="nav-sublink">{esc(c[3])}</a></li>' for c in CHAPTERS)
         body = (f'<nav class="nav-section" data-accent="tools" aria-labelledby="nav-fi">'
-                f'<h2 id="nav-fi" class="nav-section-title">Les 13 fiches</h2><ul class="nav-list">{items}</ul></nav>')
+                f'<h2 id="nav-fi" class="nav-section-title">Les 14 fiches</h2><ul class="nav-list">{items}</ul></nav>')
     else:  # home: chapter sidebar (progress tracking)
         body = chap_items()
     return f'<aside class="sidebar" id="sidebar" aria-label="Navigation principale">{brand}{search}{body}{theme}</aside>'
@@ -561,10 +564,10 @@ def build_home(bank):
         <div class="section-cards">
           <a class="section-card" data-sec="plsql" href="chapitres/index.html">
             <span class="section-card-icon" aria-hidden="true">📚</span><h3>Chapitres</h3>
-            <p>13 chapitres : PL/SQL (6), Objet-relationnel (1), Travaux pratiques (2), Multimédia (4) — objectifs, code copiable, exercices.</p>
+            <p>14 chapitres : PL/SQL (6), Objet-relationnel (2), Travaux pratiques (2), Multimédia (4) — objectifs, code copiable, exercices.</p>
             <span class="card-cta">Parcourir le cours →</span>
             <div class="card-progress"><div class="card-progress-fill" data-progress-fill></div></div>
-            <span data-done-count class="best-score">0 / 13</span>
+            <span data-done-count class="best-score">0 / 14</span>
           </a>
           <a class="section-card" data-sec="quiz" href="quizzes/index.html">
             <span class="section-card-icon" aria-hidden="true">🧩</span><h3>Quizzes</h3>
@@ -574,7 +577,7 @@ def build_home(bank):
           </a>
           <a class="section-card" data-sec="multimedia" href="Fiches_revision/index.html">
             <span class="section-card-icon" aria-hidden="true">🗂️</span><h3>Fiches mémoire</h3>
-            <p>13 fiches (1 par chapitre) en HTML imprimable et en PDF, cherchables et filtrables par module.</p>
+            <p>14 fiches (1 par chapitre) en HTML imprimable et en PDF, cherchables et filtrables par module.</p>
             <span class="card-cta">Réviser en un coup d’œil →</span>
           </a>
           <a class="section-card" data-sec="examen" href="examens/index.html">
@@ -589,10 +592,10 @@ def build_home(bank):
           </a>
         </div>
         <div class="stat-grid" aria-label="Contenu du site">
-          <div class="stat-card"><div class="stat-num">13</div><div class="stat-label">chapitres (PL/SQL 6 · Objet 1 · TP 2 · Multimédia 4)</div></div>
+          <div class="stat-card"><div class="stat-num">14</div><div class="stat-label">chapitres (PL/SQL 6 · Objet 2 · TP 2 · Multimédia 4)</div></div>
           <div class="stat-card"><div class="stat-num">{nq}</div><div class="stat-label">questions dans la banque (quiz, QCM, examens)</div></div>
           <div class="stat-card"><div class="stat-num">3 × 45</div><div class="stat-label">questions d’examens blancs (60 min chacun)</div></div>
-          <div class="stat-card"><div class="stat-num">13</div><div class="stat-label">fiches mémoire (HTML + PDF)</div></div>
+          <div class="stat-card"><div class="stat-num">14</div><div class="stat-label">fiches mémoire (HTML + PDF)</div></div>
         </div>
       </section>
       <section class="content-section" id="sources">
@@ -601,6 +604,7 @@ def build_home(bank):
         <ul>
           <li><strong>Cours PL/SQL :</strong> <cite>1 Ingenierie BD plsql.pdf</cite> — blocs, curseurs, déclencheurs, procédures, fonctions, packages.</li>
           <li><strong>TP PL/SQL :</strong> <cite>TP_PLSQL.rtf</cite> — collections VARRAY, type <code>telephone_type</code>.</li>
+          <li><strong>Cours BDRO :</strong> <cite>2 BDRO.pdf</cite> (Pr. N. EL HAMI) — évolution, types structurés, tables objet, REF, collections VARRAY et tables imbriquées (p.1-41).</li>
           <li><strong>TP BDRO :</strong> <cite>TP Ingenierie BD BDRO.pdf</cite> (Univ. Ibn Tofail — ENSA Kénitra, El HAMI) — VARRAY, tables imbriquées, SQL3 sur LIVRE.</li>
           <li><strong>Cours multimédia :</strong> <cite>Cours_Oracle_Multimedia.pdf</cite> — Oracle 21c XE : BLOB, BFILE, CLOB, DIRECTORY, DBMS_LOB, Python oracledb, rôles.</li>
           <li><strong>Scripts SQL :</strong> <cite>Oracle.zip</cite> — <code>entreprise_creation.sql</code>, <code>entreprise_plsql_features.sql</code>.</li>
@@ -636,7 +640,7 @@ def build_chapitres_index(bank):
     body = f"""
       <section class="content-section">
         <p>Chaque chapitre : objectifs, cours, blocs de code copiables, exercices avec solutions — puis un lien vers son <a href="../quizzes/index.html">quiz</a> en fin de page. Cochez les chapitres terminés dans la barre latérale : la progression est conservée sur cet appareil.</p>
-        <p><strong>Progression globale :</strong> <span data-done-count>0 / 13</span></p>
+        <p><strong>Progression globale :</strong> <span data-done-count>0 / 14</span></p>
         <div class="card-progress"><div class="card-progress-fill" data-progress-fill></div></div>
       </section>
       {groups}
@@ -650,7 +654,7 @@ def build_chapitres_index(bank):
       </section>
 """
     page = shell("../", "chapitres", "chapitres", "Chapitres du cours",
-                 "13 chapitres organisés par module — PL/SQL, objet-relationnel, TP, multimédia",
+                 "14 chapitres organisés par module — PL/SQL, objet-relationnel, TP, multimédia",
                  [("Accueil", "index.html"), ("Chapitres", None)], body,
                  extra_scripts=["js/quiz-data.js"])
     (CHAP_DIR / "index.html").write_text(page, encoding="utf-8")
@@ -802,7 +806,7 @@ def build_fiches_index(bank):
                   f'<a href="../chapitres/{esc(c["file"])}">Chapitre lié</a></div></article>')
     body = f"""
       <section class="content-section">
-        <p>Une fiche par chapitre (13) : l'essentiel du cours — définitions, syntaxe, code, pièges — dans une carte claire, lisible sur téléphone et <strong>imprimable</strong>. Ouvrez la version HTML pour une lecture confortable, ou téléchargez le PDF.</p>
+        <p>Une fiche par chapitre (14) : l'essentiel du cours — définitions, syntaxe, code, pièges — dans une carte claire, lisible sur téléphone et <strong>imprimable</strong>. Ouvrez la version HTML pour une lecture confortable, ou téléchargez le PDF.</p>
         <div class="fiche-controls">
           <label class="visually-hidden" for="fiche-search">Rechercher dans les fiches</label>
           <input id="fiche-search" class="fiche-search" type="search" placeholder="Rechercher une fiche (ex. BLOB, curseur, VARRAY…)…" autocomplete="off">
@@ -813,7 +817,7 @@ def build_fiches_index(bank):
       </section>
 """
     page = shell("../", "fiches", "fiches", "Fiches mémoire",
-                 "13 fiches de révision imprimables, une par chapitre, en HTML et en PDF",
+                 "14 fiches de révision imprimables, une par chapitre, en HTML et en PDF",
                  [("Accueil", "index.html"), ("Fiches", None)], body,
                  extra_scripts=["js/quiz-data.js"])
     (FICHES / "index.html").write_text(page, encoding="utf-8")

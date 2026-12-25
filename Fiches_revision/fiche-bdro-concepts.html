@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr" data-section="objet">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Fiche de révision 7A — BDRO : évolution, types structurés, tables objet, REF, exercices 1 et 2 (p.1-28).">
+  <title>Fiche 7A — BDRO : concepts, types et tables objets | Akari — Ingénierie BD</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('akari-theme')==='dark'?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}</script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  <header class="topnav"><a class="topnav-brand" href="../index.html" aria-label="Accueil Akari"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg><span class="brand-name">Akari</span></a><nav class="topnav-links" aria-label="Sections du site"><a href="../chapitres/index.html" class="topnav-link">Chapitres</a><a href="../quizzes/index.html" class="topnav-link">Quizzes</a><a href="../Fiches_revision/index.html" class="topnav-link active" aria-current="page">Fiches</a><a href="../examens/index.html" class="topnav-link">Examens</a><a href="../qcm/index.html" class="topnav-link">QCM</a></nav><button type="button" class="topnav-search" data-open-search aria-label="Rechercher dans tout le cours (Ctrl+K)"><span aria-hidden="true">🔍</span> <span class="search-label">Rechercher</span></button></header>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale"><div class="sidebar-header"><a href="../index.html" class="site-title" aria-label="Accueil du site"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg>Akari</a><p class="site-subtitle">Ingénierie BD — PL/SQL &amp; Oracle — ENSA Kénitra</p><button id="sidebar-close" class="sidebar-close" type="button" aria-label="Fermer le menu">Fermer</button></div><div class="nav-search"><label class="visually-hidden" for="chapter-search">Rechercher un chapitre</label><input id="chapter-search" type="search" placeholder="Rechercher un chapitre…" aria-describedby="search-status" autocomplete="off"><p id="search-status" class="visually-hidden" role="status"></p></div><nav class="nav-section" data-accent="tools" aria-labelledby="nav-fi"><h2 id="nav-fi" class="nav-section-title">Les 14 fiches</h2><ul class="nav-list"><li class="nav-item"><a href="fiche-plsql-1.html" class="nav-sublink">Bases : blocs, variables et requêtes</a></li><li class="nav-item"><a href="fiche-plsql-2.html" class="nav-sublink">Structures de contrôle</a></li><li class="nav-item"><a href="fiche-plsql-3.html" class="nav-sublink">Curseurs explicites</a></li><li class="nav-item"><a href="fiche-plsql-4.html" class="nav-sublink">Déclencheurs (triggers)</a></li><li class="nav-item"><a href="fiche-plsql-5.html" class="nav-sublink">Procédures et fonctions</a></li><li class="nav-item"><a href="fiche-plsql-6.html" class="nav-sublink">Packages + DBA &amp; sauvegarde</a></li><li class="nav-item"><a href="fiche-bdro-concepts.html" class="nav-sublink">BDRO : concepts, types et tables objets</a></li><li class="nav-item"><a href="fiche-objet-relationnel.html" class="nav-sublink">Collections : VARRAY et tables imbriquées</a></li><li class="nav-item"><a href="fiche-multimedia-1.html" class="nav-sublink">Types de données et stockage (LOB)</a></li><li class="nav-item"><a href="fiche-multimedia-2.html" class="nav-sublink">Stocker et manipuler les BLOB</a></li><li class="nav-item"><a href="fiche-multimedia-3.html" class="nav-sublink">Modélisation et contraintes</a></li><li class="nav-item"><a href="fiche-multimedia-4.html" class="nav-sublink">Exploiter et sécuriser</a></li><li class="nav-item"><a href="fiche-tp-plsql.html" class="nav-sublink">TP PL/SQL — collections</a></li><li class="nav-item"><a href="fiche-tp-bdro.html" class="nav-sublink">TP BDRO — objet-relationnel</a></li></ul></nav><div class="theme-toggle"><button id="theme-toggle" class="btn-theme" type="button" aria-label="Thème : Clair — cliquer pour changer de thème (Alt+T)">Thème : Clair</button></div></aside>
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+    <main class="main-content" id="main-content" role="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="../Fiches_revision/index.html">Fiches</a></li><li aria-current="page">Fiche 7A — BDRO : concepts, types et tables objets</li></ol></nav>
+      <header class="page-header" id="top">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <h1 class="page-title">Fiche 7A — BDRO : concepts, types et tables objets</h1>
+        <div class="page-meta"><span>📖 Chapitre 7A</span><span>🗄️ Oracle 26ai Free (testé) / SQL Developer</span><span>📄 Source : 2 BDRO.pdf (p.1-28)</span></div>
+      </header>
+      <div class="fiche-actions"><a class="pdf" href="fiche-bdro-concepts.pdf" download>⬇ PDF</a><a href="../chapitres/cours-bdro-concepts-types-tables.html">📖 Chapitre lié</a><button type="button" class="btn-print-page">🖨 Imprimer</button></div>
+<section class="content-section" id="evolution"><h2 class="section-title">Pourquoi le modèle objet-relationnel ? (p.1-18)</h2><p>Le relationnel éclate les entités du monde réel en plusieurs tables : jointures nombreuses, performances dégradées, domaines de valeurs limités (p.5-6).</p>
+<p>La <strong>BDRO</strong> combine relationnel et objet ; <strong>SQL3</strong> normalise cette extension (p.10-15).</p>
+<ul><li>Identité d'objet : OID / pointeurs physiques au lieu des jointures (p.8, p.17).</li><li>TAD : types utilisateur simples ou complexes, utilisables dans des tables ou d'autres types (p.17).</li><li>Collections : VARRAY et tables imbriquées ; modèle NF2 (p.8, p.29).</li></ul></section>
+<section class="content-section" id="types"><h2 class="section-title">Types structurés (OBJECT) (p.19-20)</h2><p>Un type structuré déclare attributs et méthodes ; un OID est créé implicitement pour chaque tuple (p.19).</p>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>-- Types structurés (p.19-20)
+CREATE TYPE voiture_type AS OBJECT (
+  model      VARCHAR2(10),
+  marque     VARCHAR2(30),
+  puissanceF INTEGER
+);
+/
+CREATE OR REPLACE TYPE voiture_type AS OBJECT (
+  matricule  VARCHAR2(10),
+  model      VARCHAR2(10),
+  marque     VARCHAR2(30),
+  puissanceF INTEGER
+);
+/
+CREATE TYPE parking_type AS OBJECT (numero INTEGER, voiture voiture_type);</code></pre></div>
+<ul><li><code>CREATE OR REPLACE TYPE</code> redéfinit un type existant (p.20).</li><li><code>DROP TYPE</code> est refusé si un autre objet en dépend ; <code>FORCE</code> force la suppression et laisse les dépendants invalides (p.20).</li><li>Pas de contrainte d'intégrité dans le type : elles se déclarent sur la table (p.19, p.22).</li></ul>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>-- Refusé : parking_type dépend de voiture_type
+DROP TYPE voiture_type;
+-- FORCE le supprime quand même (parking_type devient invalide)
+DROP TYPE voiture_type FORCE;
+SELECT object_name, status FROM user_objects WHERE object_name = 'PARKING_TYPE';</code></pre></div>
+<div class="alert alert-warning"><div class="alert-content"><p class="alert-title">Piège p.18 — type distinct</p><p class="alert-text">Le cours présente <code>CREATE TYPE typeNom AS CHAR(20);</code>. Testé sur Oracle 26ai Free, cette syntaxe est refusée (<code>PLS-00103</code>) : Oracle attend <code>AS OBJECT</code> ou une collection. À l'examen, sachez distinguer type distinct et type structuré ; sur Oracle, n'exécutez pas cette ligne telle quelle.</p></div></div>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>PROMPT ### P1 type distinct (p.18)
+CREATE TYPE typeNom AS CHAR(20);
+/
+SHOW ERRORS</code></pre></div></section>
+<section class="content-section" id="tables"><h2 class="section-title">Tables objet et REF (p.21-23)</h2><p>Table relationnelle vs table objet : <code>CREATE TABLE ... OF type</code> stocke des instances d'objet ; chaque ligne a un OID et peut être référencée par <code>REF</code> (p.21-23).</p>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>-- Table relationnelle (p.21)
+CREATE TABLE voiture_tableR (
+  matricule  VARCHAR2(10),
+  model      VARCHAR2(10),
+  marque     VARCHAR2(30),
+  puissanceF INTEGER DEFAULT 5,
+  PRIMARY KEY (matricule)
+);
+INSERT INTO voiture_tableR VALUES ('23A1243', 'R13', 'Renault', 6);</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>-- Table objet (p.21-22) : contraintes au niveau de la table, pas du type
+CREATE TYPE voiture_type AS OBJECT (
+  matricule  VARCHAR2(10),
+  model      VARCHAR2(10),
+  marque     VARCHAR2(30),
+  puissanceF INTEGER
+);
+/
+CREATE TABLE voiture_tableOR OF voiture_type (
+  PRIMARY KEY (matricule),
+  puissanceF DEFAULT 5
+);
+INSERT INTO voiture_tableOR VALUES ('23A1243', 'R13', 'Renault', 6);
+INSERT INTO voiture_tableOR (matricule, model, marque) VALUES ('11B2000', 'Logan', 'Dacia');
+SELECT * FROM voiture_tableOR ORDER BY matricule;
+-- Chaque ligne d'une table objet a un OID, lisible à travers REF
+SELECT v.matricule, REF(v) AS reference FROM voiture_tableOR v WHERE v.matricule = '23A1243';</code></pre></div>
+<ul><li>Contraintes et <code>DEFAULT</code> se déclarent dans <code>CREATE TABLE ... OF type (...)</code> (p.22).</li><li><code>REF(v)</code> renvoie une référence (pointeur) vers l'objet de la ligne (p.23).</li></ul>
+<div class="alert alert-warning"><div class="alert-content"><p class="alert-title">Piège p.24 — « hérite »</p><p class="alert-text">Le cours dit que <code>personne_type</code> hérite de <code>voiture_type</code> ; en réalité c'est une composition : <code>personne_type</code> contient un attribut <code>voiture</code> de type <code>voiture_type</code>. Il n'y a pas d'héritage entre types ici.</p></div></div></section>
+<section class="content-section" id="exercice1"><h2 class="section-title">Exercice 1 — personnes_table (p.24)</h2><p>Énoncé p.24 : créer <code>personnes_table</code> de type <code>personne_type</code> avec <code>nom</code>, <code>prenom</code>, <code>date_naissance</code>, <code>voiture</code> (type <code>voiture_type</code>).</p>
+<details class="corrige"><summary>Corrigé proposé — Exercice 1 (fichier 03)</summary><div class="corrige-body"><div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>CREATE TYPE voiture_type AS OBJECT (
+  matricule  VARCHAR2(10),
+  model      VARCHAR2(10),
+  marque     VARCHAR2(30),
+  puissanceF INTEGER
+);
+/
+CREATE TYPE personne_type AS OBJECT (
+  nom            VARCHAR2(15),
+  prenom         VARCHAR2(15),
+  date_naissance DATE,
+  voiture        voiture_type
+);
+/
+CREATE TABLE personnes_table OF personne_type;
+
+-- Avec le constructeur externe
+INSERT INTO personnes_table VALUES (
+  personne_type('Madihi', 'Yassine', DATE '1990-01-01',
+                voiture_type('23A1243', 'R13', 'Renault', 6)));
+-- Sans lui : il est facultatif, mais voiture_type(...) reste obligatoire
+INSERT INTO personnes_table VALUES (
+  'Hassani', 'Sara', DATE '1995-03-12',
+  voiture_type('45B777', 'Logan', 'Dacia', 5));
+
+SELECT nom, prenom, date_naissance FROM personnes_table;
+-- Alias de table obligatoire pour descendre dans l'objet
+SELECT p.nom, p.voiture.model AS "modele de la voiture" FROM personnes_table p;
+SELECT p.nom, p.voiture.model FROM personnes_table p WHERE p.voiture.model = 'R13';
+
+UPDATE personnes_table SET date_naissance = DATE '1990-01-02' WHERE nom = 'Hassani';
+UPDATE personnes_table p SET p.voiture.puissanceF = 7 WHERE p.voiture.model = 'R13';
+SELECT p.nom, p.date_naissance, p.voiture.puissanceF FROM personnes_table p ORDER BY p.nom;
+COMMIT;</code></pre></div>
+<p>Testé sur Oracle 26ai Free. L'alias de table <code>p</code> est obligatoire pour descendre dans <code>p.voiture.model</code> (p.26) ; sans alias, <code>ORA-00904</code>.</p>
+<p>Dates : préférer <code>DATE '1990-01-01'</code> à <code>'01/01/1990'</code> ; les guillemets typographiques sont refusés par Oracle.</p></div></details></section>
+<section class="content-section" id="exercice2"><h2 class="section-title">Exercice 2 — salariés et adresses (p.28)</h2><p>Énoncé p.28 : structure <code>immatriculation</code>, <code>nom</code>, <code>salaire</code>, <code>cin</code>, <code>adresse</code> (<code>num</code>, <code>rue</code>, <code>ville</code>, <code>cp</code>) ; insérer et mettre à jour.</p>
+<div class="table-wrapper"><table class="data-table"><thead><tr><th>immatriculation</th><th>nom</th><th>salaire</th><th>cin</th><th>adresse</th></tr></thead><tbody><tr><td>123</td><td>Hamid</td><td>5000</td><td>RA445</td><td>5 Bd narjiss, FES, 53000</td></tr></tbody></table></div>
+<details class="corrige"><summary>Corrigé proposé — Exercice 2 (fichier 04)</summary><div class="corrige-body"><div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>CREATE TYPE adresse_type AS OBJECT (
+  num   NUMBER,
+  rue   VARCHAR2(40),
+  ville VARCHAR2(30),
+  cp    VARCHAR2(10)
+);
+/
+CREATE TYPE salarie_type AS OBJECT (
+  immatriculation NUMBER,
+  nom             VARCHAR2(30),
+  salaire         NUMBER(10,2),
+  cin             VARCHAR2(10),
+  adresse         adresse_type
+);
+/
+CREATE TABLE salaries_table OF salarie_type (PRIMARY KEY (immatriculation));
+
+INSERT INTO salaries_table VALUES (
+  123, 'Hamid', 5000, 'RA445',
+  adresse_type(5, 'Bd narjiss', 'FES', '53000'));
+
+UPDATE salaries_table s
+SET s.salaire = 5500, s.adresse.ville = 'KENITRA', s.adresse.cp = '14000'
+WHERE s.immatriculation = 123;
+
+SELECT s.immatriculation, s.nom, s.salaire, s.cin,
+       s.adresse.num AS num, s.adresse.rue AS rue,
+       s.adresse.ville AS ville, s.adresse.cp AS cp
+FROM salaries_table s;
+COMMIT;</code></pre></div>
+<p>Testé sur Oracle 26ai Free. <code>adresse</code> est un attribut de type <code>adresse_type</code> (composition) ; la mise à jour descend avec <code>s.adresse.ville</code>.</p></div></details></section>
+<section class="content-section" id="checklist"><h2 class="section-title">Checklist révision</h2><ul><li>□ Je distingue relationnel, objet et objet-relationnel (SQL3).</li><li>□ Je sais créer un type structuré et une table objet avec contraintes.</li><li>□ Je connais OID, REF, composition et dépendances de types.</li><li>□ Je sais écrire les exercices 1 et 2 avec les alias et les dates littérales.</li></ul></section>
+      <footer class="page-footer"><nav class="footer-links" aria-label="Navigation"><a href="fiche-plsql-6.html">← Fiche précédente</a><a href="fiche-objet-relationnel.html">Fiche suivante →</a></nav><p>Dernière mise à jour : <span id="current-date"></span></p></footer>
+    </main>
+  </div>
+  <script src="../js/playground.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/transitions.js" defer></script>
+<script src="../js/enhancements.js" defer></script>
+<script src="../js/search-index.js" defer></script>
+<script src="../js/course-extra.js" defer></script>
+<script src="../js/platform.js" defer></script>
+<script src="../js/quiz-data.js"></script>
+</body>
+</html>

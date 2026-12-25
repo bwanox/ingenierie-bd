@@ -817,3 +817,90 @@ html { scroll-padding-top: calc(var(--topnav-h) + 1rem); }
   .runner-actions, .runner-navgrid, .runner-head, .runner-progress { display: none !important; }
   .sidebar { top: 0; height: auto; }
 }
+
+/* ================= BDRO : corrigés repliés + lab collections ================= */
+details.corrige {
+  margin: 1rem 0 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+details.corrige > summary {
+  cursor: pointer;
+  padding: .8rem 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--surface-2);
+  list-style-position: inside;
+}
+details.corrige > summary:hover { background: var(--accent-light); }
+details.corrige[open] > summary { border-bottom: 1px solid var(--border); }
+details.corrige > .corrige-body { padding: 1rem 1.1rem; }
+details.corrige .code-block { margin: .8rem 0; }
+details.corrige .data-table { font-size: .86rem; }
+
+.collection-lab {
+  margin: 1.2rem 0;
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  min-width: 0;
+}
+.collection-lab .lab-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: .9rem;
+  align-items: end;
+}
+.collection-lab fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.collection-lab legend { font-weight: 700; font-size: .9rem; margin-bottom: .35rem; }
+.collection-lab .lab-kind label { display: inline-flex; align-items: center; gap: .35rem; margin-right: .9rem; font-size: .9rem; }
+.collection-lab .lab-field { display: flex; flex-direction: column; gap: .3rem; font-size: .86rem; font-weight: 600; color: var(--text-2); min-width: 0; }
+.collection-lab input[type="text"],
+.collection-lab input[type="number"] {
+  width: 100%; min-width: 0; padding: .5rem .65rem; font: inherit;
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--surface); color: var(--text);
+}
+.collection-lab .lab-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0 .4rem; }
+.collection-lab .lab-actions button { padding: .5rem .85rem; font-size: .86rem; }
+.collection-lab .lab-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.collection-lab .lab-note { font-size: .82rem; color: var(--text-muted); margin: .2rem 0 .8rem; overflow-wrap: anywhere; }
+.collection-lab .lab-slot-list { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: .6rem 0; }
+.collection-lab .lab-slot {
+  display: flex; flex-direction: column; align-items: center; gap: .15rem;
+  min-width: 64px; padding: .45rem .55rem; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--surface-2); font-size: .85rem;
+}
+.collection-lab .lab-slot-index { font-size: .7rem; font-weight: 700; color: var(--text-muted); }
+.collection-lab .lab-slot-value { font-family: var(--font-mono); font-weight: 650; overflow-wrap: anywhere; text-align: center; }
+.collection-lab .lab-slot.deleted { border-style: dashed; opacity: .65; }
+.collection-lab .lab-slot.deleted .lab-slot-value { text-decoration: line-through; color: var(--danger); }
+.collection-lab .lab-empty { color: var(--text-muted); font-size: .9rem; margin: .6rem 0; }
+.collection-lab .lab-metrics {
+  display: flex; flex-wrap: wrap; gap: .45rem .9rem; margin: .8rem 0 .2rem;
+  padding: .7rem .8rem; border-radius: var(--radius); background: var(--surface-2);
+  font-family: var(--font-mono); font-size: .82rem; overflow-wrap: anywhere;
+}
+.collection-lab .lab-metrics div { min-width: 0; }
+.collection-lab .lab-metrics dt { display: inline; color: var(--text-muted); }
+.collection-lab .lab-metrics dd { display: inline; margin: 0 0 0 .25rem; font-weight: 700; color: var(--text); }
+.collection-lab .lab-status { min-height: 1.4em; margin: .5rem 0 0; font-size: .86rem; font-weight: 600; color: var(--success); overflow-wrap: anywhere; }
+.collection-lab .lab-status.is-error { color: var(--danger); }
+
+@media (max-width: 420px) {
+  .collection-lab { padding: .85rem; }
+  .collection-lab .lab-slot { min-width: 54px; }
+}
+@media print {
+  .collection-lab { display: none !important; }
+}
+
+/* Mobile : les tableaux nus défilent dans leur cadre ; le SQL long des réponses passe à la ligne. */
+@media (max-width: 640px) {
+  .content-section > table.data-table { display: block; max-width: 100%; overflow-x: auto; }
+}
+.quiz-runner fieldset { min-width: 0; }
+.quiz-runner legend, .quiz-runner label, .quiz-runner .quiz-feedback, .quiz-option-label { overflow-wrap: anywhere; min-width: 0; }

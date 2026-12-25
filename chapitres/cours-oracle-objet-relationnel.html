@@ -4,167 +4,265 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Modèle objet-relationnel Oracle : VARRAY, tables imbriquées (SQL3), table LIVRE, type telephone_type (TP BDRO et TP PL/SQL).">
-  <title>Objet-relationnel — VARRAY &amp; tables imbriquées | Ingénierie BD - Akari</title>
+  <meta name="description" content="VARRAY, tables imbriquées, méthodes de collection et pièges Oracle (p.29-41).">
+  <title>Collections : VARRAY et tables imbriquées | Akari — Ingénierie BD</title>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('akari-theme')==='dark'?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}</script>
   <link rel="stylesheet" href="../css/design-system.css">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
 </head>
 <body>
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
   <header class="topnav"><a class="topnav-brand" href="../index.html" aria-label="Accueil Akari"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg><span class="brand-name">Akari</span></a><nav class="topnav-links" aria-label="Sections du site"><a href="../chapitres/index.html" class="topnav-link active" aria-current="page">Chapitres</a><a href="../quizzes/index.html" class="topnav-link">Quizzes</a><a href="../Fiches_revision/index.html" class="topnav-link">Fiches</a><a href="../examens/index.html" class="topnav-link">Examens</a><a href="../qcm/index.html" class="topnav-link">QCM</a></nav><button type="button" class="topnav-search" data-open-search aria-label="Rechercher dans tout le cours (Ctrl+K)"><span aria-hidden="true">🔍</span> <span class="search-label">Rechercher</span></button></header>
-
   <div class="app-layout">
-    <aside class="sidebar" id="sidebar" aria-label="Navigation principale"><div class="sidebar-header"><a href="../index.html" class="site-title" aria-label="Accueil du site"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg>Akari</a><p class="site-subtitle">Ingénierie BD — PL/SQL &amp; Oracle — ENSA Kénitra</p><button id="sidebar-close" class="sidebar-close" type="button" aria-label="Fermer le menu">Fermer</button></div><div class="nav-search"><label class="visually-hidden" for="chapter-search">Rechercher un chapitre</label><input id="chapter-search" type="search" placeholder="Rechercher un chapitre…" aria-describedby="search-status" autocomplete="off"><p id="search-status" class="visually-hidden" role="status"></p></div><nav class="nav-section" data-accent="plsql" aria-labelledby="nav-plsql"><h2 id="nav-plsql" class="nav-section-title">PL/SQL (Oracle)</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/cours-plsql-1-bases.html" class="nav-link">Bases : blocs, variables et requêtes</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-2-structures.html" class="nav-link">Structures de contrôle</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-3-curseurs.html" class="nav-link">Curseurs explicites</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-4-declencheurs.html" class="nav-link">Déclencheurs (triggers)</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-5-procedures-fonctions.html" class="nav-link">Procédures et fonctions</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-6-packages.html" class="nav-link">Packages + DBA &amp; sauvegarde</a></li></ul></nav><nav class="nav-section" data-accent="objet" aria-labelledby="nav-objet"><h2 id="nav-objet" class="nav-section-title">Objet-relationnel</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/cours-oracle-objet-relationnel.html" class="nav-link active" aria-current="page>Objet-relationnel : VARRAY et tables imbriquées</a></li></ul></nav><nav class="nav-section" data-accent="tp" aria-labelledby="nav-tp"><h2 id="nav-tp" class="nav-section-title">Travaux pratiques</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/tp-plsql.html" class="nav-link">TP PL/SQL — collections</a></li><li class="nav-item"><a href="../chapitres/tp-bdro.html" class="nav-link">TP BDRO — objet-relationnel</a></li></ul></nav><nav class="nav-section" data-accent="multimedia" aria-labelledby="nav-multimedia"><h2 id="nav-multimedia" class="nav-section-title">Multimédia (Oracle 21c XE)</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/cours-multimedia-1-lobs.html" class="nav-link">Types de données et stockage (LOB)</a></li><li class="nav-item"><a href="../chapitres/cours-multimedia-2-stocker-blobs.html" class="nav-link">Stocker et manipuler les BLOB</a></li><li class="nav-item"><a href="../chapitres/cours-multimedia-3-modelisation.html" class="nav-link">Modélisation et contraintes</a></li><li class="nav-item"><a href="../chapitres/cours-multimedia-4-exploiter-securiser.html" class="nav-link">Exploiter et sécuriser</a></li></ul></nav><nav class="nav-section" data-accent="tools" aria-labelledby="nav-res"><h2 id="nav-res" class="nav-section-title">Ressources</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/glossaire.html" class="nav-sublink">Glossaire</a></li><li class="nav-item"><a href="../chapitres/bilan.html" class="nav-sublink">Bilan &amp; Limites</a></li></ul></nav><div class="theme-toggle"><button id="theme-toggle" class="btn-theme" type="button" aria-label="Thème : Clair — cliquer pour changer de thème (Alt+T)">Thème : Clair</button></div></aside>
-
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale"><div class="sidebar-header"><a href="../index.html" class="site-title" aria-label="Accueil du site"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg>Akari</a><p class="site-subtitle">Ingénierie BD — PL/SQL &amp; Oracle — ENSA Kénitra</p><button id="sidebar-close" class="sidebar-close" type="button" aria-label="Fermer le menu">Fermer</button></div><div class="nav-search"><label class="visually-hidden" for="chapter-search">Rechercher un chapitre</label><input id="chapter-search" type="search" placeholder="Rechercher un chapitre…" aria-describedby="search-status" autocomplete="off"><p id="search-status" class="visually-hidden" role="status"></p></div><nav class="nav-section" data-accent="plsql" aria-labelledby="nav-plsql"><h2 id="nav-plsql" class="nav-section-title">PL/SQL (Oracle)</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/cours-plsql-1-bases.html" class="nav-link">Bases : blocs, variables et requêtes</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-2-structures.html" class="nav-link">Structures de contrôle</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-3-curseurs.html" class="nav-link">Curseurs explicites</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-4-declencheurs.html" class="nav-link">Déclencheurs (triggers)</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-5-procedures-fonctions.html" class="nav-link">Procédures et fonctions</a></li><li class="nav-item"><a href="../chapitres/cours-plsql-6-packages.html" class="nav-link">Packages + DBA &amp; sauvegarde</a></li></ul></nav><nav class="nav-section" data-accent="objet" aria-labelledby="nav-objet"><h2 id="nav-objet" class="nav-section-title">Objet-relationnel</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/cours-bdro-concepts-types-tables.html" class="nav-link">BDRO : concepts, types et tables objets</a></li><li class="nav-item"><a href="../chapitres/cours-oracle-objet-relationnel.html" class="nav-link active" aria-current="page">Collections : VARRAY et tables imbriquées</a></li></ul></nav><nav class="nav-section" data-accent="tp" aria-labelledby="nav-tp"><h2 id="nav-tp" class="nav-section-title">Travaux pratiques</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/tp-plsql.html" class="nav-link">TP PL/SQL — collections</a></li><li class="nav-item"><a href="../chapitres/tp-bdro.html" class="nav-link">TP BDRO — objet-relationnel</a></li></ul></nav><nav class="nav-section" data-accent="multimedia" aria-labelledby="nav-multimedia"><h2 id="nav-multimedia" class="nav-section-title">Multimédia (Oracle 21c XE)</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/cours-multimedia-1-lobs.html" class="nav-link">Types de données et stockage (LOB)</a></li><li class="nav-item"><a href="../chapitres/cours-multimedia-2-stocker-blobs.html" class="nav-link">Stocker et manipuler les BLOB</a></li><li class="nav-item"><a href="../chapitres/cours-multimedia-3-modelisation.html" class="nav-link">Modélisation et contraintes</a></li><li class="nav-item"><a href="../chapitres/cours-multimedia-4-exploiter-securiser.html" class="nav-link">Exploiter et sécuriser</a></li></ul></nav><nav class="nav-section" data-accent="tools" aria-labelledby="nav-res"><h2 id="nav-res" class="nav-section-title">Ressources</h2><ul class="nav-list"><li class="nav-item"><a href="../chapitres/glossaire.html" class="nav-sublink">Glossaire</a></li><li class="nav-item"><a href="../chapitres/bilan.html" class="nav-sublink">Bilan &amp; Limites</a></li></ul></nav><div class="theme-toggle"><button id="theme-toggle" class="btn-theme" type="button" aria-label="Thème : Clair — cliquer pour changer de thème (Alt+T)">Thème : Clair</button></div></aside>
     <div class="sidebar-overlay" aria-hidden="true"></div>
-
-    <main class="main-content" id="main-content" tabindex="-1">
+    <main class="main-content" id="main-content" role="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="../chapitres/index.html">Chapitres</a></li><li aria-current="page">Collections : VARRAY et tables imbriquées</li></ol></nav>
       <header class="page-header" id="top">
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
-        <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="../chapitres/index.html">Chapitres</a></li><li aria-current="page">Objet-relationnel : VARRAY et tables imbriquées</li></ol></nav>
-        <h1 class="page-title">Modèle objet-relationnel : VARRAY et tables imbriquées</h1>
-        <div class="page-meta">
-          <span>📄 <strong>Sources :</strong> <cite>TP Ingenierie BD BDRO.pdf</cite> (Univ. Ibn Tofail — ENSA Kénitra, El HAMI) ; <cite>TP_PLSQL.rtf</cite></span>
-          <span>📘 <strong>Fiche révision :</strong> <a href="../Fiches_revision/fiche-objet-relationnel.pdf" class="meta-link">PDF</a> / <a href="../Fiches_revision/fiche-objet-relationnel.html" class="meta-link">HTML</a></span>
-        </div>
+        <h1 class="page-title">Collections : VARRAY et tables imbriquées</h1>
+        <div class="page-meta"><span>📄 <strong>Source :</strong> <cite>2 BDRO.pdf</cite> (p.29-41)</span><span>🗄️ <strong>Test :</strong> Oracle 26ai Free (23.26)</span><span>📘 <strong>Fiche :</strong> <a href="../Fiches_revision/fiche-objet-relationnel.pdf" class="meta-link">PDF</a> / <a href="../Fiches_revision/fiche-objet-relationnel.html" class="meta-link">HTML</a></span></div>
       </header>
+      <section class="content-section" id="varray"><h2 class="section-title">VARRAY : collection ordonnée à taille fixe</h2><div class="alert alert-info"><div class="alert-content"><p class="alert-title">Périmètre vérifié</p><p class="alert-text">Scripts 05 à 08 et 90_probes exécutés sur <strong>Oracle 26ai Free (23.26)</strong> ; non testés sur 21c XE. Les blocs sont copiés verbatim de <code>tools/bdro-sql/*.sql</code>.</p></div></div>
+<p>Un VARRAY est une collection ordonnée et limitée en nombre d'éléments d'un même type (p.29-30). Syntaxe : <code>CREATE TYPE nom_type AS VARRAY(nb_max) OF type [NOT NULL];</code> (p.30).</p>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>CREATE TYPE telephone_type AS VARRAY(3) OF VARCHAR2(10);
+/
+CREATE TYPE personne_type AS OBJECT (
+  nom            VARCHAR2(15),
+  prenom         VARCHAR2(15),
+  date_naissance DATE,
+  tele           telephone_type
+);
+/
+CREATE TABLE personne_table OF personne_type;
 
-      <section class="content-section" id="contexte">
-        <h2 class="section-title">Contexte : pourquoi le modèle objet-relationnel ?</h2>
-        <p>Le modèle objet est introduit pour <strong>minimiser le nombre de tables</strong> et ainsi minimiser le nombre de jointures dans une base de données relationnelle. On utilise donc le <strong>modèle objet-relationnel</strong> pour regrouper plusieurs tables en une seule table unique.</p>
-      </section>
+INSERT INTO personne_table VALUES ('Mohamed', 'Ilias', DATE '1990-01-01',
+  telephone_type('0666666666', '066', '0923'));
+INSERT INTO personne_table VALUES ('said', 'hafid', DATE '1998-01-01',
+  telephone_type('01555'));</code></pre></div>
+<p>Insertion avec le constructeur <code>telephone_type(...)</code> ; <code>TABLE(p.tele)</code> déplie la collection en lignes (p.31-32).</p>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>-- Déplier la collection : une ligne par numéro
+SELECT p.nom, t.column_value AS numero
+FROM personne_table p, TABLE(p.tele) t;
 
-      <section class="content-section" id="table-livre">
-        <h2 class="section-title">Table unique : LIVRE</h2>
-        <p>La table objet-relationnelle <strong>LIVRE</strong> regroupe les données des trois tables relationnelles initiales :</p>
-        <table class="data-table">
-          <thead>
-            <tr><th>numL</th><th>auteur</th><th>titre</th><th>prix</th><th>numM</th><th>ville</th><th>cp</th><th>qte</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>1</td><td>Jules Verne</td><td>Cinq semaines en ballon</td><td>12</td><td>M1</td><td>Paris</td><td>75005</td><td>50</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>M2</td><td>Lyon</td><td>69000</td><td>30</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>M3</td><td>Marseille</td><td>13000</td><td>40</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>M4</td><td>Bordeaux</td><td>33000</td><td>45</td></tr>
-            <tr><td>2</td><td>Alexandrie Dumas</td><td>Les trois mousquetaires</td><td>15</td><td>M1</td><td>Paris</td><td>75005</td><td>25</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>M2</td><td>Lyon</td><td>69000</td><td>35</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>M3</td><td>Marseille</td><td>13000</td><td>40</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>M4</td><td>Bordeaux</td><td>33000</td><td>45</td></tr>
-            <tr><td>3</td><td>Molière</td><td>Le bourgeois gentilhomme</td><td>8</td><td>M1</td><td>Paris</td><td>75005</td><td>25</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>M2</td><td>Lyon</td><td>69000</td><td>35</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>M3</td><td>Marseille</td><td>13000</td><td>40</td></tr>
-            <tr><td></td><td></td><td></td><td></td><td>M4</td><td>Bordeaux</td><td>33000</td><td>45</td></tr>
-          </tbody>
-        </table>
-        <p>Avec : <code>numL</code> = numéro de livre, <code>auteur</code> = nom de l'auteur principal, <code>cp</code> = code postal, <code>numM</code> = numéro de magasin, <code>qte</code> = quantité en stock d'un livre donné dans un magasin donné.</p>
-      </section>
+SELECT p.nom, VALUE(t) AS numero
+FROM personne_table p, TABLE(p.tele) t;
 
-      <section class="content-section" id="varray">
-        <h2 class="section-title">Exercice 1 : structure avec VARRAY</h2>
-        <p>Réaliser la structure de la table LIVRE en utilisant des <strong>VARRAY</strong> (SQL3) :</p>
-        <ol>
-          <li>créer la table en SQL3 ;</li>
-          <li>insérer avec les données ci-dessus ;</li>
-          <li>écrire en SQL3 les requêtes qui permettent de :
-            <ul>
-              <li>donner la liste des livres proposés par le magasin <strong>M1</strong> et leur quantité en stock ;</li>
-              <li>donner le <strong>stock total pour le livre 2</strong>.</li>
-            </ul>
-          </li>
-        </ol>
-        <div class="alert alert-info">
-          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
-          <div class="alert-content">
-            <p class="alert-title">Méthode (SQL3 / Oracle)</p>
-            <p class="alert-text">Définir un type objet pour le magasin (<code>numM, ville, cp, qte</code>), puis un type VARRAY de ces objets, et l'utiliser comme colonne de la table <code>LIVRE</code>. Les requêtes s'appuient sur <code>TABLE()</code> pour déplier la collection.</p>
-          </div>
-        </div>
-      </section>
+-- En SQL, on remplace toute la collection
+UPDATE personne_table
+SET tele = telephone_type('0600000000', '0111111111', '02222222')
+WHERE nom = 'Mohamed';</code></pre></div>
+<p>En SQL, <code>UPDATE</code> remplace toute la collection ; pour modifier un élément, passer par PL/SQL (p.32-33).</p>
+<div class="alert alert-warning"><div class="alert-content"><p class="alert-title">Piège p.34 — réduire la limite</p><p class="alert-text"><code>ALTER TYPE ... MODIFY LIMIT 5 CASCADE</code> agrandit la limite ; essayer de la réduire déclenche une erreur (<code>PLS-00728</code> testé sur Oracle 26ai Free).</p></div></div>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>-- Agrandir la limite puis la taille des éléments (p.34)
+ALTER TYPE telephone_type MODIFY LIMIT 5 CASCADE;
+ALTER TYPE telephone_type MODIFY ELEMENT TYPE VARCHAR2(64) CASCADE;
+SELECT type_name, upper_bound, length FROM user_coll_types WHERE type_name = 'TELEPHONE_TYPE';</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>PROMPT ### P3 shrink varray limit (p.34)
+CREATE TYPE tv AS VARRAY(5) OF NUMBER;
+/
+ALTER TYPE tv MODIFY LIMIT 3 CASCADE;</code></pre></div></section>
+<section class="content-section" id="exercice3"><h2 class="section-title">Exercice 3 — VARRAY en PL/SQL</h2><p>Énoncé p.33 : utiliser <code>personne_table</code> et une variable <code>telephone_type</code> pour (1) ajouter un enregistrement, (2) modifier un élément du VARRAY.</p>
+<details class="corrige"><summary>Corrigé proposé — Exercice 3 (fichier 06)</summary><div class="corrige-body"><div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>CREATE TYPE telephone_type AS VARRAY(3) OF VARCHAR2(10);
+/
+CREATE TYPE personne_type AS OBJECT (
+  nom VARCHAR2(15), prenom VARCHAR2(15), date_naissance DATE, tele telephone_type
+);
+/
+CREATE TABLE personne_table OF personne_type;
 
-      <section class="content-section" id="nested">
-        <h2 class="section-title">Exercice 2 : structure avec tables imbriquées (NESTED TABLE)</h2>
-        <p>Réaliser la même structure de table mais en utilisant cette fois des <strong>tables imbriquées</strong> :</p>
-        <ol>
-          <li>créer la table en SQL3 ;</li>
-          <li>insérer avec les données ci-dessus ;</li>
-          <li>mêmes requêtes : livres du magasin M1 avec leur quantité, et stock total du livre 2.</li>
-        </ol>
-        <div class="alert alert-info">
-          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
-          <div class="alert-content">
-            <p class="alert-title">Différence VARRAY vs NESTED TABLE</p>
-            <p class="alert-text">Un VARRAY a une taille maximale fixe et est stocké dans l'ordre ; une table imbriquée est de taille non bornée, stockée dans une table de stockage séparée, et peut être étendue dynamiquement.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="content-section" id="exercice3">
-        <h2 class="section-title">Exercice 3 : classe, élèves et professeurs (VARRAY)</h2>
-        <p>Dans une école, on suppose qu'une classe ne peut contenir que <strong>25 élèves</strong> et que <strong>10 professeurs</strong> au maximum interviennent par classe.</p>
-        <ul>
-          <li>pour chaque élève : son numéro et son nom ;</li>
-          <li>pour chaque professeur : son numéro, son nom et le nombre d'heures ;</li>
-          <li>pour la classe : le nom de la classe.</li>
-        </ul>
-        <ol>
-          <li>créer la table objet utilisant la collection VARRAY ;</li>
-          <li>ajouter quelques enregistrements à cette table ;</li>
-          <li>donner la liste des élèves de la classe <strong>'CM1'</strong> ;</li>
-          <li>donner la liste des élèves qui ont <strong>'DUBALAI'</strong> comme professeur.</li>
-        </ol>
-      </section>
-
-      <section class="content-section" id="telephone">
-        <h2 class="section-title">Encadré : type telephone_type (TP_PLSQL.rtf)</h2>
-        <p>Exemple de VARRAY de numéros de téléphone avec insertion et modification :</p>
-        <div class="code-block">
-          <div class="code-header"><span class="lang-badge">PL/SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div>
-          <pre><code>-- 1. Ajout
-SET SERVEROUTPUT ON;
+-- 1. Ajouter un enregistrement
 DECLARE
-  v_tel_varray telephone_type := telephone_type('0677777792', '14558688', NULL);
+  v_tel telephone_type := telephone_type('0677777777', '0614558688');
 BEGIN
-  INSERT INTO personne_table VALUES ('92hada', 'hua', DATE '2026-02-01', v_tel_varray);
+  INSERT INTO personne_table VALUES ('hada', 'hua', DATE '2002-02-01', v_tel);
   COMMIT;
 END;
 /
 
--- 2. Modification
+-- 2. Modifier un élément : lire, modifier en mémoire, réécrire
 DECLARE
-  v_tel_varray telephone_type;
+  v_tel telephone_type;
 BEGIN
-  SELECT tele INTO v_tel_varray FROM personne_table WHERE nom = 'hanin';
-  v_tel_varray(1) := '0000000000';
-  UPDATE personne_table SET tele = v_tel_varray WHERE nom = 'hanin';
+  SELECT p.tele INTO v_tel FROM personne_table p WHERE p.nom = 'hada';
+  v_tel(1) := '0600000000';
+  UPDATE personne_table p SET p.tele = v_tel WHERE p.nom = 'hada';
   COMMIT;
 END;
-/</code></pre>
-        </div>
-      </section><section class="chapter-end-quiz" aria-labelledby="quiz-du-chapitre"><div><h3 id="quiz-du-chapitre">Quiz du chapitre : Objet-relationnel : VARRAY et tables imbriquées</h3><p>7 questions, avec corrigé et explications. Votre score alimente l’historique et les « points faibles » des Quizzes.</p></div><a class="btn-platform" href="../quizzes/quiz.html?chap=objet">Passer le quiz →</a></section><nav class="chapter-pager" aria-label="Navigation entre chapitres"><a class="pager-card prev" href="cours-plsql-6-packages.html"><span class="pager-dir">Chapitre précédent ←</span><span class="pager-title">Packages + DBA &amp; sauvegarde</span></a><a class="pager-card next" href="cours-multimedia-1-lobs.html"><span class="pager-dir">Chapitre suivant →</span><span class="pager-title">Types de données et stockage (LOB)</span></a></nav><footer class="page-footer">
+/
+
+SELECT p.nom, t.column_value AS numero FROM personne_table p, TABLE(p.tele) t;</code></pre></div>
+<p>Testé sur Oracle 26ai Free. Le script utilise <code>DATE '2002-02-01'</code> et le nom <code>'hada'</code>.</p></div></details></section>
+<section class="content-section" id="nested"><h2 class="section-title">Tables imbriquées (NESTED TABLE)</h2><p>Une table imbriquée est une collection illimitée et non ordonnée, stockée dans une table de stockage séparée via <code>NESTED TABLE ... STORE AS</code> (p.35-37).</p>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>CREATE TYPE employe_type AS OBJECT (
+  num_insee VARCHAR2(20),
+  nom       VARCHAR2(30),
+  age       NUMBER
+);
+/
+CREATE TYPE employe_type2 AS TABLE OF employe_type;
+/
+CREATE TABLE departments_table (
+  num_dep  NUMBER,
+  budget   NUMBER,
+  employes employe_type2
+) NESTED TABLE employes STORE AS tab_emp;</code></pre></div>
+<p>Insertion : constructeur <code>employe_type2(...)</code>, collection vide <code>employe_type2()</code>, ou absence de colonne = <code>NULL</code> (p.38-39).</p>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>INSERT INTO departments_table VALUES (1, 200000,
+  employe_type2(employe_type('12345', 'toto', 25),
+                employe_type('2222', 'titi', 28)));
+-- Table imbriquée VIDE
+INSERT INTO departments_table VALUES (2, 100000, employe_type2());
+-- NULL : il n'y a pas de table imbriquée du tout
+INSERT INTO departments_table (num_dep, budget) VALUES (4, 100000);
+
+-- Ajouter un élément dans la table imbriquée du département 1
+INSERT INTO TABLE(SELECT d.employes FROM departments_table d WHERE d.num_dep = 1)
+VALUES (employe_type('789', 'tutu', 20));</code></pre></div>
+<p>Mise à jour et suppression via <code>TABLE(SELECT ...)</code> (p.40).</p>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>UPDATE TABLE(SELECT d.employes FROM departments_table d WHERE d.num_dep = 1) emp
+SET emp.nom = 'Toto Updated'
+WHERE emp.num_insee = '12345';
+
+DELETE FROM TABLE(SELECT d.employes FROM departments_table d WHERE d.num_dep = 1) emp
+WHERE emp.nom = 'tutu';</code></pre></div>
+<p>Vérifier NULL vs VIDE avec <code>IS NULL</code>, <code>IS EMPTY</code> et <code>CARDINALITY</code> (p.39-40).</p>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>SELECT d.num_dep, e.num_insee, e.nom, e.age
+FROM departments_table d, TABLE(d.employes) e
+ORDER BY d.num_dep, e.num_insee;
+
+SELECT d.num_dep,
+       CASE WHEN d.employes IS NULL THEN 'NULL'
+            WHEN d.employes IS EMPTY THEN 'VIDE'
+            ELSE TO_CHAR(CARDINALITY(d.employes)) END AS contenu
+FROM departments_table d ORDER BY d.num_dep;</code></pre></div>
+<div class="alert alert-warning"><div class="alert-content"><p class="alert-title">Piège p.35 — imbrication</p><p class="alert-text">Le cours dit qu'Oracle n'autorise qu'un seul niveau ; testé sur Oracle 26ai Free, deux niveaux sont acceptés (script <code>90_probes</code> P2).</p></div></div>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>PROMPT ### P2 multilevel nesting (p.35)
+CREATE TYPE t1 AS TABLE OF NUMBER;
+/
+CREATE TYPE o1 AS OBJECT (a t1);
+/
+CREATE TYPE t2 AS TABLE OF o1;
+/
+CREATE TABLE deep (id NUMBER, x t2) NESTED TABLE x STORE AS x_s (NESTED TABLE a STORE AS a_s);
+INSERT INTO deep VALUES (1, t2(o1(t1(1,2))));
+SELECT COUNT(*) AS imbrication_2_niveaux FROM deep d, TABLE(d.x) u, TABLE(u.a) v;</code></pre></div>
+<div class="alert alert-danger"><div class="alert-content"><p class="alert-title">Piège p.40 — TABLE(SELECT ...)</p><p class="alert-text">La sous-requête doit retourner exactement une ligne : collection NULL ou aucune ligne → <code>ORA-22908</code> ; plusieurs lignes → <code>ORA-01427</code>.</p></div></div>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>PROMPT ### P5 TABLE() on zero and several rows
+CREATE TABLE d (n NUMBER, x t1) NESTED TABLE x STORE AS dx;
+INSERT INTO d VALUES (1, t1());
+INSERT INTO d VALUES (2, t1());
+INSERT INTO TABLE(SELECT x FROM d WHERE n = 99) VALUES (1);
+INSERT INTO TABLE(SELECT x FROM d) VALUES (1);</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>-- Erreur attendue : la collection du département 4 est NULL
+INSERT INTO TABLE(SELECT d.employes FROM departments_table d WHERE d.num_dep = 4)
+VALUES (employe_type('1', 'x', 30));
+COMMIT;</code></pre></div></section>
+<section class="content-section" id="methodes"><h2 class="section-title">Méthodes de collection et pièges</h2><p>Méthodes de collection : utilisables en PL/SQL, pas dans les LMD SQL (p.41).</p>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>SET SERVEROUTPUT ON
+DECLARE
+  TYPE liste IS TABLE OF NUMBER;
+  TYPE tab3  IS VARRAY(3) OF NUMBER;
+  n liste := liste(10, NULL, 30, 40, 50);
+  v tab3  := tab3(1, 2);
+  PROCEDURE etat(titre VARCHAR2) IS
+  BEGIN
+    DBMS_OUTPUT.PUT_LINE(titre || ' : COUNT=' || n.COUNT
+      || ' FIRST=' || n.FIRST || ' LAST=' || n.LAST);
+  END;
+BEGIN
+  etat('départ');               -- le NULL est compté
+  n.TRIM;       etat('TRIM');
+  n.DELETE(1);  etat('DELETE(1)');
+  IF NOT n.EXISTS(1) THEN DBMS_OUTPUT.PUT_LINE('EXISTS(1) = FALSE'); END IF;
+  IF n.EXISTS(2)     THEN DBMS_OUTPUT.PUT_LINE('EXISTS(2) = TRUE (valeur NULL)'); END IF;
+  n.EXTEND;  n(n.LAST) := 60;   etat('EXTEND');
+  n.DELETE;     etat('DELETE');
+  DBMS_OUTPUT.PUT_LINE('VARRAY : COUNT=' || v.COUNT || ' LIMIT=' || v.LIMIT);
+  IF v.EXISTS(2) THEN DBMS_OUTPUT.PUT_LINE('EXISTS marche aussi sur un VARRAY'); END IF;
+  IF n.LIMIT IS NULL THEN DBMS_OUTPUT.PUT_LINE('nested table : LIMIT est NULL'); END IF;
+END;
+/</code></pre></div>
+<div class="table-wrapper"><table class="data-table"><thead><tr><th>Méthode</th><th>Rôle</th><th>VARRAY</th><th>Table imbriquée</th></tr></thead><tbody><tr><td>COUNT</td><td>Nombre d'éléments non supprimés (NULL compté)</td><td>Oui</td><td>Oui</td></tr><tr><td>FIRST / LAST</td><td>Premier / dernier indice existant</td><td>Oui</td><td>Oui</td></tr><tr><td>LIMIT</td><td>Taille maximale</td><td>Oui</td><td>NULL</td></tr><tr><td>EXISTS(n)</td><td>L'élément n existe-t-il ?</td><td>Oui</td><td>Oui</td></tr><tr><td>EXTEND / TRIM</td><td>Ajoute / retire en fin</td><td>Oui</td><td>Oui</td></tr><tr><td>DELETE(n)</td><td>Supprime l'élément n</td><td>Non</td><td>Oui</td></tr><tr><td>DELETE</td><td>Vide la collection</td><td>Oui</td><td>Oui</td></tr></tbody></table></div>
+<div class="alert alert-warning"><div class="alert-content"><p class="alert-title">Pièges p.41 (vérifiés sur Oracle 26ai Free)</p><p class="alert-text"><code>COUNT</code> compte les <code>NULL</code> (le cours dit le contraire) ; <code>EXISTS</code> fonctionne aussi sur un VARRAY ; <code>DELETE(n)</code> est interdit sur un VARRAY ; les méthodes ne s'utilisent pas en SQL (<code>ORA-00904</code>).</p></div></div>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>PROMPT ### P6 varray DELETE(n), overflow, empty string
+SET SERVEROUTPUT ON
+DECLARE TYPE v IS VARRAY(3) OF VARCHAR2(5); a v := v('');
+BEGIN DBMS_OUTPUT.PUT_LINE('count of v('''') = ' || a.COUNT); END;
+/
+DECLARE TYPE v IS VARRAY(3) OF NUMBER; a v := v(1,2,3);
+BEGIN a.DELETE(1); END;
+/</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="lang-badge">SQL</span><button type="button" class="copy-code-btn" aria-label="Copier le code">📋 Copier</button></div><pre><code>CREATE TYPE tel AS VARRAY(2) OF VARCHAR2(10);
+/
+CREATE TABLE h (t tel);
+INSERT INTO h VALUES (tel('1','2','3'));
+PROMPT ### P7 methods in SQL
+SELECT h.t.COUNT FROM h;</code></pre></div>
+<p>Complément hors p.41 : <code>EXTEND</code> ajoute un emplacement ; sur un VARRAY plein, Oracle renvoie <code>ORA-06532</code> ; <code>TRIM</code> sur une collection vide renvoie <code>ORA-06533</code>.</p></section>
+<section class="content-section" id="comparaison"><h2 class="section-title">Comparaison VARRAY / table imbriquée</h2><div class="table-wrapper"><table class="data-table"><thead><tr><th>Critère</th><th>VARRAY</th><th>Table imbriquée</th></tr></thead><tbody><tr><td>Taille</td><td>Maximale fixe</td><td>Illimitée</td></tr><tr><td>Ordre</td><td>Ordonné</td><td>Non ordonné</td></tr><tr><td>Stockage</td><td>Avec la ligne (en LOB s'il est très grand)</td><td>Table de stockage séparée (NESTED TABLE ... STORE AS)</td></tr><tr><td>Déclaration</td><td>CREATE TYPE ... AS VARRAY(n) OF ...</td><td>CREATE TYPE ... AS TABLE OF ... puis NESTED TABLE</td></tr><tr><td>DELETE(n)</td><td>Interdit</td><td>Autorisé</td></tr><tr><td>LIMIT</td><td>Taille maximale</td><td>NULL</td></tr></tbody></table></div></section>
+<section class="content-section" id="labo"><h2 class="section-title">Labo interactif — simuler les méthodes</h2><p>Manipulez une collection et observez <code>COUNT</code>, <code>FIRST</code>, <code>LAST</code>, <code>LIMIT</code> et <code>EXISTS(n)</code>. Le simulateur reprend les règles vérifiées sur Oracle 26ai Free (p.41) : les trous restent visibles, <code>DELETE(n)</code> est désactivé sur un VARRAY, <code>EXTEND</code> sur un VARRAY plein et <code>TRIM</code> sur une collection vide affichent les erreurs Oracle.</p>
+
+<div class="collection-lab" id="collection-lab">
+  <div class="lab-controls">
+    <fieldset class="lab-kind">
+      <legend>Type de collection</legend>
+      <label><input type="radio" name="lab-kind" value="nested" checked> Table imbriquée</label>
+      <label><input type="radio" name="lab-kind" value="varray"> VARRAY(5)</label>
+    </fieldset>
+    <label class="lab-field" for="lab-value">Valeur à ajouter (EXTEND)
+      <input id="lab-value" type="text" value="40" inputmode="numeric">
+    </label>
+    <label class="lab-field" for="lab-index">Indice n (DELETE(n) / EXISTS(n))
+      <input id="lab-index" type="number" min="1" value="2">
+    </label>
+  </div>
+  <div class="lab-actions">
+    <button type="button" id="lab-extend" class="btn-quiz btn-primary">EXTEND</button>
+    <button type="button" id="lab-trim" class="btn-quiz btn-secondary">TRIM</button>
+    <button type="button" id="lab-delete-at" class="btn-quiz btn-secondary">DELETE(n)</button>
+    <button type="button" id="lab-delete-all" class="btn-quiz btn-secondary">DELETE</button>
+    <button type="button" id="lab-reset" class="btn-quiz btn-secondary">Réinitialiser</button>
+  </div>
+  <p id="lab-delete-note" class="lab-note">DELETE(n) supprime l’élément à l’indice n ; la case reste visible comme trou.</p>
+  <div id="lab-slots" aria-label="Éléments de la collection"></div>
+  <dl class="lab-metrics" id="lab-metrics" aria-live="polite">
+    <div><dt>COUNT</dt><dd id="lab-count">3</dd></div>
+    <div><dt>FIRST</dt><dd id="lab-first">1</dd></div>
+    <div><dt>LAST</dt><dd id="lab-last">3</dd></div>
+    <div><dt>LIMIT</dt><dd id="lab-limit">NULL</dd></div>
+    <div><dt>EXISTS(n)</dt><dd id="lab-exists">EXISTS(2) = TRUE</dd></div>
+  </dl>
+  <p id="lab-status" class="lab-status" role="status" aria-live="polite"></p>
+  <noscript><p class="alert alert-warning">Activez JavaScript pour utiliser le simulateur.</p></noscript>
+</div>
+
+<p>Après chaque action, le statut explique l'effet et les métriques se mettent à jour.</p></section>
+<section class="content-section" id="tp"><h2 class="section-title">Passer au TP</h2><p>Les exercices LIVRE et classe sont dans le <a href="tp-bdro.html">TP BDRO</a> (corrigés proposés repliés).</p></section><section class="chapter-end-quiz" aria-labelledby="quiz-du-chapitre"><div><h3 id="quiz-du-chapitre">Quiz du chapitre : Collections : VARRAY et tables imbriquées</h3><p>18 questions, avec corrigé et explications. Votre score alimente l’historique et les « points faibles » des Quizzes.</p></div><a class="btn-platform" href="../quizzes/quiz.html?chap=objet">Passer le quiz →</a></section><nav class="chapter-pager" aria-label="Navigation entre chapitres"><a class="pager-card prev" href="cours-bdro-concepts-types-tables.html"><span class="pager-dir">Chapitre précédent ←</span><span class="pager-title">BDRO : concepts, types et tables objets</span></a><a class="pager-card next" href="cours-multimedia-1-lobs.html"><span class="pager-dir">Chapitre suivant →</span><span class="pager-title">Types de données et stockage (LOB)</span></a></nav>
+      <footer class="page-footer">
         <nav class="footer-links" aria-label="Liens utiles">
           <a href="../index.html">Accueil</a>
-          <a href="cours-plsql-6-packages.html">Chapitre précédent : Packages</a>
-          <a href="tp-plsql.html">Chapitre suivant : TP PL/SQL</a>
-          <a href="#top">Haut de page</a>
+          <a href="../chapitres/index.html">Chapitres</a>
+          <a href="../quizzes/index.html">Quizzes</a>
+          <a href="../Fiches_revision/index.html">Fiches</a>
+          <a href="../examens/index.html">Examens</a>
+          <a href="../qcm/index.html">QCM</a>
         </nav>
-        <p>Site généré localement — <strong>Akari</strong> — Objet-relationnel, ENSA Kénitra</p>
+        <p>Site généré localement — <strong>Akari</strong> — Ingénierie BD / PLSQL / Oracle, ENSA Kénitra</p>
         <p>Dernière mise à jour : <span id="current-date"></span></p>
       </footer>
     </main>
   </div>
-
-  <script src="../js/main.js"></script>
-  <script src="../js/transitions.js" defer></script>
-  <script src="../js/enhancements.js" defer></script>
-  <script src="../js/playground.js" defer></script>
-  <script src="../js/search-index.js" defer></script>
+  <script src="../js/playground.js"></script>
+<script src="../js/collection-lab.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/transitions.js" defer></script>
+<script src="../js/enhancements.js" defer></script>
+<script src="../js/search-index.js" defer></script>
 <script src="../js/course-extra.js" defer></script>
+<script src="../js/platform.js" defer></script>
 </body>
 </html>

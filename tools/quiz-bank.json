@@ -95,18 +95,35 @@
    ]
   },
   {
+   "id": "bdro",
+   "file": "cours-bdro-concepts-types-tables.html",
+   "module": "objet",
+   "title": "BDRO : concepts, types et tables objets",
+   "desc": "Évolution vers l'objet-relationnel, types structurés, tables objet, REF et exercices (p.1-28).",
+   "ficheHtml": "fiche-bdro-concepts.html",
+   "fichePdf": "fiche-bdro-concepts.pdf",
+   "min": 35,
+   "lvl": "Intermédiaire",
+   "obj": [
+    "Distinguer modèle relationnel, objet et objet-relationnel",
+    "Créer des types structurés et des tables objet avec contraintes",
+    "Insérer, interroger et mettre à jour des objets avec un alias de table"
+   ]
+  },
+  {
    "id": "objet",
    "file": "cours-oracle-objet-relationnel.html",
    "module": "objet",
-   "title": "Objet-relationnel : VARRAY et tables imbriquées",
-   "desc": "Table LIVRE en VARRAY puis en NESTED TABLE, requêtes SQL3 avec TABLE().",
+   "title": "Collections : VARRAY et tables imbriquées",
+   "desc": "VARRAY, tables imbriquées, méthodes de collection et pièges Oracle (p.29-41).",
    "ficheHtml": "fiche-objet-relationnel.html",
    "fichePdf": "fiche-objet-relationnel.pdf",
-   "min": 35,
+   "min": 40,
    "lvl": "Avancé",
    "obj": [
-    "Modéliser la table LIVRE en VARRAY puis en table imbriquée",
-    "Interroger une collection avec TABLE(…)"
+    "Déclarer et manipuler un VARRAY (INSERT, UPDATE, TABLE())",
+    "Créer une table imbriquée avec NESTED TABLE … STORE AS",
+    "Utiliser les méthodes de collection et éviter les pièges (NULL vs vide, DELETE, LIMIT)"
    ]
   },
   {
@@ -452,7 +469,7 @@
     "Des numéros de téléphone, éléments pouvant valoir NULL"
    ],
    "a": 2,
-   "exp": "telephone_type('0677777792', '14558688', NULL) : le 3e élément est NULL.",
+   "exp": "telephone_type('06777777', '14558688', NULL) : le 3e élément est NULL.",
    "chap": "objet",
    "module": "objet"
   },
@@ -603,7 +620,7 @@
   "tp-plsql-c1": {
    "q": "Comment créer le varray de téléphones avant l’insertion ?",
    "opts": [
-    "v_tel_varray telephone_type := telephone_type('0677777792', '14558688', NULL)",
+    "v_tel_varray telephone_type := telephone_type('06777777', '14558688', NULL)",
     "INSERT INTO telephone_type VALUES phone",
     "DECLARE v_tel BLOB"
    ],
@@ -1049,7 +1066,7 @@
    "opts": [
     "Opérateur SQL3 qui traite une collection comme une table, pour jointures et requêtes (magasin M1, stock du livre 2)",
     "Unité de programme en 3 parties : DECLARE (déclarations), BEGIN (traitement), [EXCEPTION] (erreurs), terminée par END;",
-    "VARRAY de numéros de téléphone du TP PL/SQL : telephone_type('0677777792','14558688',NULL), élément modifiable par v(1) := …"
+    "VARRAY de numéros de téléphone du TP PL/SQL : telephone_type('06777777','14558688',NULL), élément modifiable par v(1) := …"
    ],
    "a": 0,
    "exp": "TABLE(collection) : Opérateur SQL3 qui traite une collection comme une table, pour jointures et requêtes (magasin M1, stock du livre 2)",
@@ -1072,23 +1089,23 @@
    "q": "Que désigne « telephone_type » ?",
    "opts": [
     "Opérateur SQL3 qui traite une collection comme une table, pour jointures et requêtes (magasin M1, stock du livre 2)",
-    "VARRAY de numéros de téléphone du TP PL/SQL : telephone_type('0677777792','14558688',NULL), élément modifiable par v(1) := …",
+    "VARRAY de numéros de téléphone du TP PL/SQL : telephone_type('06777777','14558688',NULL), élément modifiable par v(1) := …",
     "Unité de programme en 3 parties : DECLARE (déclarations), BEGIN (traitement), [EXCEPTION] (erreurs), terminée par END;"
    ],
    "a": 1,
-   "exp": "telephone_type : VARRAY de numéros de téléphone du TP PL/SQL : telephone_type('0677777792','14558688',NULL), élément modifiable par v(1) := …",
+   "exp": "telephone_type : VARRAY de numéros de téléphone du TP PL/SQL : telephone_type('06777777','14558688',NULL), élément modifiable par v(1) := …",
    "chap": "tp-plsql",
    "module": "tp"
   },
   "tp-plsql-r463": {
-   "q": "« VARRAY de numéros de téléphone du TP PL/SQL : telephone_type('0677777792','14558688',NULL), élément modifiable par… » — de quel terme s'agit-il ?",
+   "q": "« VARRAY de numéros de téléphone du TP PL/SQL : telephone_type('06777777','14558688',NULL), élément modifiable par… » — de quel terme s'agit-il ?",
    "opts": [
     "Bloc PL/SQL",
     "telephone_type",
     "TABLE(collection)"
    ],
    "a": 1,
-   "exp": "telephone_type : VARRAY de numéros de téléphone du TP PL/SQL : telephone_type('0677777792','14558688',NULL), élément modifiable par v(1) := …",
+   "exp": "telephone_type : VARRAY de numéros de téléphone du TP PL/SQL : telephone_type('06777777','14558688',NULL), élément modifiable par v(1) := …",
    "chap": "tp-plsql",
    "module": "tp"
   },
@@ -1523,6 +1540,294 @@
    "exp": "COMMIT / ROLLBACK : Valider définitivement ou annuler la transaction : le contenu d'un BLOB n'est persistant qu'après COMMIT",
    "chap": "multimedia-2",
    "module": "multimedia"
+  },
+  "bdro-c1": {
+   "q": "Que désigne l'acronyme BDRO ?",
+   "opts": [
+    "Base de données relationnelle-objet",
+    "Base de données orientée objet pure",
+    "Base de données réseau"
+   ],
+   "a": 0,
+   "exp": "BDRO = base de données relationnelle-objet, modèle hybride qui combine relationnel et objet (p.1-18).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c2": {
+   "q": "Pourquoi introduit-on le modèle objet-relationnel ?",
+   "opts": [
+    "Pour multiplier les jointures entre tables",
+    "Pour réduire le nombre de tables et de jointures en regroupant des données complexes",
+    "Pour supprimer SQL"
+   ],
+   "a": 1,
+   "exp": "Le modèle objet-relationnel regroupe plusieurs tables en une seule et réduit les jointures (p.5-6, p.13-14).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c3": {
+   "q": "Quelle norme normalise l'extension objet du SQL relationnel ?",
+   "opts": [
+    "SQL3",
+    "ODMG",
+    "HTML5"
+   ],
+   "a": 0,
+   "exp": "SQL3 est la norme ISO des SGBD relationnels-objets, extension du SQL relationnel (p.15).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c4": {
+   "q": "Que représente un OID dans une table objet ?",
+   "opts": [
+    "Un index de colonne",
+    "Un identifiant physique d'objet qui sert de référence",
+    "Un type de LOB"
+   ],
+   "a": 1,
+   "exp": "Chaque ligne d'une table objet possède un OID, identifiant physique unique utilisable comme référence (p.17, p.23).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c5": {
+   "q": "Quelle syntaxe crée un type structuré (type objet) ?",
+   "opts": [
+    "CREATE TYPE t AS OBJECT (...);",
+    "CREATE TABLE t OF OBJECT;",
+    "CREATE TYPE t AS VARRAY(5) OF NUMBER;"
+   ],
+   "a": 0,
+   "exp": "Un type structuré se déclare avec CREATE TYPE nom AS OBJECT (attributs, méthodes) (p.19).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c6": {
+   "q": "Où déclare-t-on les contraintes d'intégrité d'une table objet ?",
+   "opts": [
+    "Dans le type objet",
+    "Dans la table, lors du CREATE TABLE ... OF type",
+    "Uniquement dans un trigger"
+   ],
+   "a": 1,
+   "exp": "Le type ne porte pas de contrainte d'intégrité ; les contraintes et les DEFAULT se déclarent sur la table (p.19, p.21-22).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c7": {
+   "q": "Que fait DROP TYPE voiture_type FORCE lorsque parking_type en dépend ?",
+   "opts": [
+    "Il refuse la suppression",
+    "Il supprime voiture_type et laisse parking_type invalide",
+    "Il supprime aussi parking_type"
+   ],
+   "a": 1,
+   "exp": "DROP TYPE est refusé si un objet en dépend ; FORCE supprime le type et laisse les dépendants invalides (p.20, fichier 01).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c8": {
+   "q": "Comment accéder à l'attribut model de la voiture d'une personne dans une requête ?",
+   "opts": [
+    "p.voiture.model avec un alias de table p",
+    "p.model directement",
+    "TABLE(p.voiture)"
+   ],
+   "a": 0,
+   "exp": "Il faut un alias de table pour descendre dans l'objet : p.voiture.model ; sans alias, Oracle renvoie ORA-00904 (p.26, fichier 03).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c9": {
+   "q": "Dans l'exercice 1, comment insérer une personne avec sa voiture ?",
+   "opts": [
+    "INSERT INTO personnes_table VALUES ('Hassani', 'Sara', DATE '1995-03-12', voiture_type('45B777', 'Logan', 'Dacia', 5));",
+    "INSERT INTO voiture_type VALUES ('45B777', 'Logan', 'Dacia', 5);",
+    "UPDATE personnes_table SET voiture = NULL;"
+   ],
+   "a": 0,
+   "exp": "Le constructeur voiture_type(...) est obligatoire ; le constructeur personne_type est facultatif (p.24-25, fichier 03).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c10": {
+   "q": "Que fait CREATE TYPE typeNom AS CHAR(20); sur Oracle 26ai Free ?",
+   "opts": [
+    "Crée un type distinct valide",
+    "Est refusé (PLS-00103) : Oracle attend AS OBJECT ou une collection",
+    "Crée une table objet"
+   ],
+   "a": 1,
+   "exp": "Le cours présente le type distinct p.18, mais testé sur Oracle 26ai Free cette syntaxe est refusée (PLS-00103) (90_probes P1).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c11": {
+   "q": "Dans l'exercice 2, comment mettre à jour la ville de l'adresse du salarié 123 ?",
+   "opts": [
+    "UPDATE salaries_table SET adresse.ville = 'KENITRA' WHERE immatriculation = 123;",
+    "UPDATE adresse_type SET ville = 'KENITRA';",
+    "UPDATE salaries_table s SET s.adresse.ville = 'KENITRA' WHERE s.immatriculation = 123;"
+   ],
+   "a": 2,
+   "exp": "On utilise un alias de table et on descend dans l'attribut adresse : s.adresse.ville (p.28, fichier 04).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c12": {
+   "q": "Quel est l'intérêt principal d'une table objet-relationnelle par rapport à plusieurs tables relationnelles ?",
+   "opts": [
+    "Elle supprime toutes les contraintes",
+    "Elle regroupe des données complexes et réduit les jointures",
+    "Elle interdit les types utilisateur"
+   ],
+   "a": 1,
+   "exp": "Le modèle objet-relationnel regroupe les données en une table unique et réduit le nombre de jointures (p.5-6, p.13-16).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "bdro-c13": {
+   "q": "À quoi sert REF(v) dans une table objet ?",
+   "opts": [
+    "À obtenir une référence (pointeur) vers l'objet de la ligne",
+    "À supprimer l'objet",
+    "À convertir l'objet en BLOB"
+   ],
+   "a": 0,
+   "exp": "REF(v) renvoie une référence vers l'objet ; chaque ligne d'une table objet possède un OID (p.23, fichier 02).",
+   "chap": "bdro",
+   "module": "objet"
+  },
+  "objet-c4": {
+   "q": "Quelle est la différence principale entre un VARRAY et une table imbriquée ?",
+   "opts": [
+    "Un VARRAY est stocké hors ligne ; une table imbriquée est en ligne",
+    "Un VARRAY a une taille maximale fixe et est ordonné ; une table imbriquée est illimitée et non ordonnée",
+    "Un VARRAY n'accepte que des nombres"
+   ],
+   "a": 1,
+   "exp": "VARRAY : ordonné, taille maximale fixe ; table imbriquée : illimitée, non ordonnée, stockée dans une table séparée (p.29-30, p.35-37).",
+   "chap": "objet",
+   "module": "objet"
+  },
+  "objet-c5": {
+   "q": "Comment déclarer une table imbriquée dans une table parente ?",
+   "opts": [
+    "CREATE TABLE t (... col VARRAY(5));",
+    "CREATE TABLE t (... col TABLE OF type);",
+    "CREATE TABLE t (... col type_table) NESTED TABLE col STORE AS tab;"
+   ],
+   "a": 2,
+   "exp": "On déclare un type TABLE OF, puis la colonne avec NESTED TABLE col STORE AS tab (p.36-37, fichier 07).",
+   "chap": "objet",
+   "module": "objet"
+  },
+  "objet-c6": {
+   "q": "Que représente employe_type2() dans un INSERT ?",
+   "opts": [
+    "Un NULL",
+    "Une table imbriquée vide",
+    "Une erreur de syntaxe"
+   ],
+   "a": 1,
+   "exp": "employe_type2() construit une collection vide ; l'absence de colonne dans l'INSERT produit un NULL (p.39, fichier 07).",
+   "chap": "objet",
+   "module": "objet"
+  },
+  "objet-c7": {
+   "q": "Quelle erreur Oracle est attendue si on insère dans TABLE(SELECT ...) alors que la collection est NULL ?",
+   "opts": [
+    "ORA-00001",
+    "ORA-01427",
+    "ORA-22908"
+   ],
+   "a": 2,
+   "exp": "ORA-22908 signale une collection NULL ou aucune ligne ; ORA-01427 signale plusieurs lignes (p.40, fichier 07).",
+   "chap": "objet",
+   "module": "objet"
+  },
+  "objet-c8": {
+   "q": "Que fait la méthode COUNT sur une collection Oracle ?",
+   "opts": [
+    "Elle ignore les NULL et les éléments supprimés",
+    "Elle compte les éléments non supprimés, y compris les NULL",
+    "Elle retourne la limite du VARRAY"
+   ],
+   "a": 1,
+   "exp": "Testé sur Oracle 26ai Free : COUNT compte les NULL mais pas les éléments supprimés ; le cours p.41 dit que les NULL ne sont pas comptés (fichier 08).",
+   "chap": "objet",
+   "module": "objet"
+  },
+  "objet-c9": {
+   "q": "Quelle méthode renvoie NULL pour une table imbriquée ?",
+   "opts": [
+    "LIMIT",
+    "COUNT",
+    "FIRST"
+   ],
+   "a": 0,
+   "exp": "LIMIT renvoie la taille maximale d'un VARRAY et NULL pour une table imbriquée (p.41, fichier 08).",
+   "chap": "objet",
+   "module": "objet"
+  },
+  "objet-c10": {
+   "q": "Peut-on utiliser DELETE(n) sur un VARRAY ?",
+   "opts": [
+    "Oui, pour supprimer un élément",
+    "Non, DELETE(n) n'est pas applicable à un VARRAY",
+    "Oui, mais seulement sur le dernier"
+   ],
+   "a": 1,
+   "exp": "DELETE(n) s'utilise sur une table imbriquée ; sur un VARRAY, on utilise TRIM ou DELETE sans argument (p.41, 90_probes P6).",
+   "chap": "objet",
+   "module": "objet"
+  },
+  "objet-c11": {
+   "q": "Que se passe-t-il si on appelle TRIM sur une collection vide ?",
+   "opts": [
+    "Rien",
+    "ORA-06532",
+    "ORA-06533"
+   ],
+   "a": 2,
+   "exp": "TRIM sur une taille interne 0 déclenche ORA-06533 ; EXTEND sur un VARRAY plein déclenche ORA-06532 (p.41, Oracle 26ai Free).",
+   "chap": "objet",
+   "module": "objet"
+  },
+  "objet-c12": {
+   "q": "Peut-on écrire SELECT h.t.COUNT FROM h; en SQL ?",
+   "opts": [
+    "Oui, toujours",
+    "Non : les méthodes de collection ne sont pas utilisables dans les LMD SQL (ORA-00904)",
+    "Oui, avec TABLE()"
+   ],
+   "a": 1,
+   "exp": "Les méthodes de collection sont réservées à PL/SQL ; en SQL, Oracle renvoie ORA-00904 (p.41, 90_probes P7).",
+   "chap": "objet",
+   "module": "objet"
+  },
+  "objet-c13": {
+   "q": "Après DELETE(2) sur une table imbriquée [10, NULL, 30], que valent COUNT et LAST ?",
+   "opts": [
+    "COUNT=2, LAST=3",
+    "COUNT=3, LAST=2",
+    "COUNT=2, LAST=2"
+   ],
+   "a": 0,
+   "exp": "La case 2 est supprimée : COUNT compte 10 et 30 (2), LAST reste 3 car l'indice 3 existe encore (p.41, lab).",
+   "chap": "objet",
+   "module": "objet"
+  },
+  "objet-c14": {
+   "q": "Après DELETE(3) sur une table imbriquée [10, NULL, 30], que vaut LAST ?",
+   "opts": [
+    "3",
+    "2",
+    "NULL"
+   ],
+   "a": 1,
+   "exp": "LAST recule au dernier élément existant : 2 ; COUNT vaut 2 (p.41, lab).",
+   "chap": "objet",
+   "module": "objet"
   }
  },
  "byChapter": {
@@ -1590,7 +1895,18 @@
    "objet-g882",
    "objet-r882",
    "objet-g665",
-   "objet-r665"
+   "objet-r665",
+   "objet-c4",
+   "objet-c5",
+   "objet-c6",
+   "objet-c7",
+   "objet-c8",
+   "objet-c9",
+   "objet-c10",
+   "objet-c11",
+   "objet-c12",
+   "objet-c13",
+   "objet-c14"
   ],
   "multimedia-1": [
    "multimedia-1-c1",
@@ -1661,6 +1977,21 @@
    "tp-bdro-c3",
    "tp-bdro-g879",
    "tp-bdro-r879"
+  ],
+  "bdro": [
+   "bdro-c1",
+   "bdro-c2",
+   "bdro-c3",
+   "bdro-c4",
+   "bdro-c5",
+   "bdro-c6",
+   "bdro-c7",
+   "bdro-c8",
+   "bdro-c9",
+   "bdro-c10",
+   "bdro-c11",
+   "bdro-c12",
+   "bdro-c13"
   ]
  },
  "sets": {
@@ -1721,7 +2052,16 @@
    "multimedia-2-g49",
    "multimedia-2-r49",
    "multimedia-4-g714",
-   "multimedia-4-r714"
+   "multimedia-4-r714",
+   "objet-c4",
+   "objet-c7",
+   "objet-c10",
+   "objet-c12",
+   "bdro-c5",
+   "bdro-c9",
+   "bdro-c11",
+   "objet-c5",
+   "objet-c6"
   ],
   "concepts": [
    "plsql-1-g102",
@@ -1791,7 +2131,31 @@
    "multimedia-4-g775",
    "multimedia-4-r775",
    "multimedia-2-g838",
-   "multimedia-2-r838"
+   "multimedia-2-r838",
+   "bdro-c1",
+   "bdro-c2",
+   "bdro-c3",
+   "bdro-c4",
+   "bdro-c5",
+   "bdro-c6",
+   "bdro-c7",
+   "bdro-c8",
+   "bdro-c9",
+   "bdro-c10",
+   "bdro-c11",
+   "bdro-c12",
+   "bdro-c13",
+   "objet-c4",
+   "objet-c5",
+   "objet-c6",
+   "objet-c7",
+   "objet-c8",
+   "objet-c9",
+   "objet-c10",
+   "objet-c11",
+   "objet-c12",
+   "objet-c13",
+   "objet-c14"
   ],
   "trouble": [
    "plsql-1-c2",
@@ -1821,7 +2185,12 @@
    "multimedia-3-r548",
    "multimedia-4-g775",
    "multimedia-4-r775",
-   "multimedia-2-r838"
+   "multimedia-2-r838",
+   "bdro-c8",
+   "objet-c7",
+   "objet-c11",
+   "objet-c12",
+   "bdro-c10"
   ]
  },
  "exams": {

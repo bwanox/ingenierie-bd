@@ -1,0 +1,44 @@
+PROMPT ### P1 type distinct (p.18)
+CREATE TYPE typeNom AS CHAR(20);
+/
+SHOW ERRORS
+PROMPT ### P2 multilevel nesting (p.35)
+CREATE TYPE t1 AS TABLE OF NUMBER;
+/
+CREATE TYPE o1 AS OBJECT (a t1);
+/
+CREATE TYPE t2 AS TABLE OF o1;
+/
+CREATE TABLE deep (id NUMBER, x t2) NESTED TABLE x STORE AS x_s (NESTED TABLE a STORE AS a_s);
+INSERT INTO deep VALUES (1, t2(o1(t1(1,2))));
+SELECT COUNT(*) AS imbrication_2_niveaux FROM deep d, TABLE(d.x) u, TABLE(u.a) v;
+PROMPT ### P3 shrink varray limit (p.34)
+CREATE TYPE tv AS VARRAY(5) OF NUMBER;
+/
+ALTER TYPE tv MODIFY LIMIT 3 CASCADE;
+PROMPT ### P4 no alias
+CREATE TYPE ad AS OBJECT (ville VARCHAR2(10));
+/
+CREATE TABLE q (nom VARCHAR2(5), adr ad);
+SELECT adr.ville FROM q;
+SELECT q.adr.ville FROM q;
+PROMPT ### P5 TABLE() on zero and several rows
+CREATE TABLE d (n NUMBER, x t1) NESTED TABLE x STORE AS dx;
+INSERT INTO d VALUES (1, t1());
+INSERT INTO d VALUES (2, t1());
+INSERT INTO TABLE(SELECT x FROM d WHERE n = 99) VALUES (1);
+INSERT INTO TABLE(SELECT x FROM d) VALUES (1);
+PROMPT ### P6 varray DELETE(n), overflow, empty string
+SET SERVEROUTPUT ON
+DECLARE TYPE v IS VARRAY(3) OF VARCHAR2(5); a v := v('');
+BEGIN DBMS_OUTPUT.PUT_LINE('count of v('''') = ' || a.COUNT); END;
+/
+DECLARE TYPE v IS VARRAY(3) OF NUMBER; a v := v(1,2,3);
+BEGIN a.DELETE(1); END;
+/
+CREATE TYPE tel AS VARRAY(2) OF VARCHAR2(10);
+/
+CREATE TABLE h (t tel);
+INSERT INTO h VALUES (tel('1','2','3'));
+PROMPT ### P7 methods in SQL
+SELECT h.t.COUNT FROM h;
