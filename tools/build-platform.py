@@ -775,6 +775,7 @@ def build_qcm(bank):
         </div>
       </section>
 """
+    cards = '<a class="section-card" data-sec="qcm" href="complet.html"><span class="section-card-icon" aria-hidden="true">📚</span><h3>QCM complet par chapitre</h3><p>PL/SQL, BDRO et Multimédia : toutes les questions, filtres par thème et par type, progression sauvegardée et reprise des erreurs.</p><span class="card-cta">Ouvrir le QCM complet →</span></a>' + cards
     page = shell("../", "qcm", "qcm", "QCM — entraînement rapide",
                  "Séries thématiques avec retour immédiat et répétition espacée",
                  [("Accueil", "index.html"), ("QCM", None)], body,
